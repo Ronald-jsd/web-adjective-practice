@@ -6,11 +6,13 @@ import { QUESTIONS_TEACHING } from "../data/questions-teaching.module.js";
 import {
     AI_QUESTIONS_STORAGE_KEY,
     EXERCISE_MODES,
+    QUESTION_PRACTICE_CATEGORY_ID,
     QUESTION_PROGRESS_STORAGE_KEY,
     VERIFIED_QUESTIONS,
     buildQuestionExercise,
     checkFormedAnswer,
     checkWrittenAnswer,
+    createQuestionPracticeCategory,
     filterQuestions,
     getQuestionFilterOptions,
     getQuestionProgress,
@@ -203,6 +205,31 @@ test("los ejemplos de IA se guardan localmente, se deduplican y se pueden borrar
     assert.equal(loadAIQuestions(storage).length, 0);
     storage.setItem(AI_QUESTIONS_STORAGE_KEY, "[]");
     assert.equal(loadAIQuestions(storage).length, 0);
+});
+
+test("la categoría de preguntas para escucha usa solo pregunta, traducción y contexto verificados", () => {
+    const withContext = VERIFIED_QUESTIONS.find(item => item.context?.trim());
+    const withoutContext = VERIFIED_QUESTIONS.find(item => !item.context?.trim());
+    const category = createQuestionPracticeCategory([withContext, withoutContext]);
+
+    assert.equal(category.id, QUESTION_PRACTICE_CATEGORY_ID);
+    assert.equal(category.title, "Preguntas");
+    assert.equal(category.subcategories.length, 1);
+    assert.equal(category.subcategories[0].items.length, 2);
+
+    const [first, second] = category.subcategories[0].items;
+    assert.deepEqual(first.slice(0, 5), [
+        withContext.english,
+        "",
+        withContext.spanish,
+        withContext.context,
+        ""
+    ]);
+    assert.equal(second[3], "");
+    assert.equal(second[4], "");
+    assert.ok(!first.slice(0, 5).join(" ").includes(withContext.answerGuide));
+    assert.equal(new Set(category.subcategories[0].items.map(item => item[5])).size, 2);
+    assert.equal(createQuestionPracticeCategory([]), null);
 });
 
 test("el modo mixto rota ocho formatos y cada respuesta incluye su explicación", () => {

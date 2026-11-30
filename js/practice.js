@@ -28,6 +28,7 @@ import { parsePracticeTable } from "./practice-import.js";
 import { showLoading, hideLoading } from "./ui-status.js";
 import { cacheRowsPreservingPending, readCachedRows, TABLES } from "./offline/cache.js";
 import { isCatalogFresh, markCatalogFresh } from "./catalog-freshness.js";
+import { createQuestionPracticeCategory, QUESTION_PRACTICE_CATEGORY_ID } from "./questions/model.js";
 import { CUSTOM_ITEM_COLUMNS, PRACTICE_VERB_COLUMNS } from "./supabase-columns.js";
 import { isOnline } from "./offline/sync.js";
 
@@ -637,7 +638,7 @@ function updateCategoryChoices(categories) {
     });
 
     const selectedCount = practiceItems.filter(item => selectedCategories.has(item.categoryId)).length;
-    if (count) count.textContent = `${selectedCount} palabras`;
+    if (count) count.textContent = `${selectedCount} elementos`;
     const startButton = document.getElementById("practice-start");
     if (startButton) startButton.disabled = selectedCount === 0;
     updateReviewSummary();
@@ -1182,6 +1183,16 @@ async function initializePractice(categories = [], options = {}) {
                 ])
             }]
         }];
+    }
+    practiceCategories = practiceCategories.filter(category =>
+        String(category.id) !== QUESTION_PRACTICE_CATEGORY_ID
+    );
+    try {
+        const questionsCategory = createQuestionPracticeCategory();
+        if (questionsCategory) practiceCategories = [...practiceCategories, questionsCategory];
+    } catch (error) {
+        console.error("No se pudo preparar la categoría de preguntas para practicar:", error);
+        showToast(`No se pudo preparar la categoría de preguntas. ${error.message || ""}`, "warning");
     }
 
     practiceItems = getPracticeItems(practiceCategories);

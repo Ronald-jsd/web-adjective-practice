@@ -512,6 +512,7 @@ async function generateMore() {
         } else {
             showToast(`Se añadieron ${accepted.length} preguntas con IA.`, "success");
             refreshPool({ reset: false });
+            window.dispatchEvent?.(new CustomEvent("questions-pool-changed"));
             setText("questions-status", `${accepted.length} preguntas nuevas de IA listas para practicar.`);
         }
     } catch (error) {
@@ -551,6 +552,7 @@ function wireEvents() {
     byId("questions-ai-clear")?.addEventListener("click", () => {
         clearGeneratedQuestions();
         refreshPool();
+        window.dispatchEvent?.(new CustomEvent("questions-pool-changed"));
         setText("questions-status", "Se borraron tus preguntas generadas con IA.");
     });
 }

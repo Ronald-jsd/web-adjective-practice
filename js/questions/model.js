@@ -6,6 +6,7 @@ import { normalizeWrittenAnswer, selectPracticeDistractors } from "../practice-u
 
 export const QUESTION_PROGRESS_STORAGE_KEY = "english_questions_progress_v1";
 export const AI_QUESTIONS_STORAGE_KEY = "english_questions_ai_v1";
+export const QUESTION_PRACTICE_CATEGORY_ID = "questions";
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 const TENSE_LABELS = {
@@ -138,6 +139,33 @@ export function saveAIQuestions(items, storage = globalThis.localStorage) {
 
 export function withAIQuestions(questions = VERIFIED_QUESTIONS, aiQuestions = []) {
     return [...questions, ...asArray(aiQuestions)];
+}
+
+/* Categoría para Escucha continua. Solo usa texto del documento verificado
+ * (o preguntas guardadas por el usuario): pregunta, traducción y contexto.
+ * answerGuide se omite porque el propio dataset lo marca como sugerencia
+ * generada, no como texto del documento. */
+export function createQuestionPracticeCategory(questions = withAIQuestions(VERIFIED_QUESTIONS, loadAIQuestions())) {
+    const items = asArray(questions).map((question, index) => [
+        String(question?.english || "").trim(),
+        "",
+        String(question?.spanish || "").trim(),
+        String(question?.context || "").trim(),
+        "",
+        `question-${question?.id || index}`
+    ]).filter(item => item[0] && item[2]);
+
+    if (!items.length) return null;
+    return {
+        id: QUESTION_PRACTICE_CATEGORY_ID,
+        title: "Preguntas",
+        icon: "❓",
+        subcategories: [{
+            id: "question-bank",
+            title: "Banco de preguntas",
+            items
+        }]
+    };
 }
 
 export function filterQuestions(questions, filters = {}) {

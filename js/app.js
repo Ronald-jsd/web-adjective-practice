@@ -294,7 +294,8 @@ async function initApp() {
             userId: store.currentUser?.id,
             refreshVerbs: options.refreshVerbs !== false,
             refreshAIQueries: options.refreshAIQueries !== false,
-            refreshNotion: options.refreshNotion === true
+            refreshNotion: options.refreshNotion === true,
+            skipProgressSync: options.skipProgressSync === true
         });
     };
     window.refreshPracticeFavorites = async function () {
@@ -308,6 +309,18 @@ async function initApp() {
             favoritesChanged: true
         });
     };
+    // El banco de preguntas de Escucha continua se reconstruye cuando se
+    // generan o borran preguntas IA en el panel de Preguntas.
+    window.addEventListener("questions-pool-changed", () => {
+        window.refreshPracticeCategories?.({
+            refreshVerbs: false,
+            refreshAIQueries: false,
+            refreshNotion: false,
+            skipProgressSync: true
+        }).catch((error) => {
+            console.warn("No se pudo actualizar la escucha con las preguntas:", error);
+        });
+    });
     updateAIButton();
 
     setTimeout(() => {
