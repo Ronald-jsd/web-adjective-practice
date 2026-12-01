@@ -1821,3 +1821,220 @@ html[data-theme="dark"] body #practice-section .shadowing-config-button {
     box-shadow: none !important;
     text-shadow: none !important;
 }
+
+/* ======================================================================
+ * Casos concretos detectados en oscuro: Preguntas, Listening, Palabra
+ * exacta, modal de Consultas IA y Habilidades. Sin blancos ni sombras.
+ * ====================================================================== */
+
+/* Palabra exacta / Empieza por (adjetivos) */
+html[data-theme="dark"] body #search-mode-exact,
+html[data-theme="dark"] body #search-mode-partial,
+html[data-theme="dark"] body #search-mode-exact.bg-amber-500,
+html[data-theme="dark"] body #search-mode-partial.bg-amber-500,
+html[data-theme="dark"] body #search-mode-exact.text-white,
+html[data-theme="dark"] body #search-mode-partial.text-white {
+    background: var(--pl-primary) !important;
+    background-color: var(--pl-primary) !important;
+    border: 1px solid var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #search-mode-exact:not(.bg-amber-500),
+html[data-theme="dark"] body #search-mode-partial:not(.bg-amber-500) {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] body #search-mode-exact:hover,
+html[data-theme="dark"] body #search-mode-partial:hover {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body #search-mode-exact.bg-amber-500:hover,
+html[data-theme="dark"] body #search-mode-partial.bg-amber-500:hover {
+    background: var(--pl-primary-dark) !important;
+    color: var(--pl-on-primary) !important;
+    border-color: var(--pl-primary-dark) !important;
+}
+
+/* Preguntas (#practice-pane-questions / .questions-*) */
+html[data-theme="dark"] body #practice-section #practice-pane-questions,
+html[data-theme="dark"] body #practice-section #practice-pane-questions *,
+html[data-theme="dark"] body #practice-section .questions-card,
+html[data-theme="dark"] body #practice-section .questions-card * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #practice-section .questions-card,
+html[data-theme="dark"] body #practice-section #practice-pane-questions .questions-card,
+html[data-theme="dark"] body #practice-section .questions-prompt,
+html[data-theme="dark"] body #practice-section #practice-pane-questions .questions-prompt,
+html[data-theme="dark"] body #practice-section .questions-question,
+html[data-theme="dark"] body #practice-section .questions-exercise,
+html[data-theme="dark"] body #practice-section .questions-explanation,
+html[data-theme="dark"] body #practice-section .questions-hint,
+html[data-theme="dark"] body #practice-section .questions-status,
+html[data-theme="dark"] body #practice-section .questions-filters,
+html[data-theme="dark"] body #practice-section .questions-teaching,
+html[data-theme="dark"] body #practice-section .questions-options,
+html[data-theme="dark"] body #practice-section .questions-match,
+html[data-theme="dark"] body #practice-section .questions-bank,
+html[data-theme="dark"] body #practice-section .questions-topline,
+html[data-theme="dark"] body #practice-section .questions-summary,
+html[data-theme="dark"] body #practice-section .questions-feedback,
+html[data-theme="dark"] body #practice-section .questions-teaching-block,
+html[data-theme="dark"] body #practice-section .questions-option,
+html[data-theme="dark"] body #practice-section .questions-token,
+html[data-theme="dark"] body #practice-section .questions-match-row {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] body #practice-section .questions-filters,
+html[data-theme="dark"] body #practice-section .questions-teaching,
+html[data-theme="dark"] body #practice-section .questions-topline,
+html[data-theme="dark"] body #practice-section .questions-status,
+html[data-theme="dark"] body #practice-section .questions-hint,
+html[data-theme="dark"] body #practice-section .questions-mode-badge,
+html[data-theme="dark"] body #practice-section .questions-progress,
+html[data-theme="dark"] body #practice-section .questions-teaching-block th,
+html[data-theme="dark"] body #practice-section .practice-count,
+html[data-theme="dark"] body #practice-section #questions-score,
+html[data-theme="dark"] body #practice-section #questions-progress-bar,
+html[data-theme="dark"] body #practice-section .questions-explanation {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] body #practice-section .questions-progress {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] body #practice-section .questions-progress > span,
+html[data-theme="dark"] body #practice-section #questions-progress-bar {
+    background: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+html[data-theme="dark"] body #practice-section .questions-mode-badge {
+    color: var(--pl-primary-dark) !important;
+}
+
+/* Listening (#practice-pane-audio / practice-audio-course) */
+html[data-theme="dark"] body #practice-section #practice-pane-audio,
+html[data-theme="dark"] body #practice-section #practice-pane-audio * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #practice-section .practice-audio-course,
+html[data-theme="dark"] body #practice-section #practice-pane-audio .practice-audio-course,
+html[data-theme="dark"] body #practice-section .practice-audio-course-current,
+html[data-theme="dark"] body #practice-section .practice-audio-course-icon,
+html[data-theme="dark"] body #practice-section .practice-audio-course-speed,
+html[data-theme="dark"] body #practice-section .practice-audio-course-speed-icon,
+html[data-theme="dark"] body #practice-section .practice-audio-course-rate,
+html[data-theme="dark"] body #practice-section .practice-audio-course-name,
+html[data-theme="dark"] body #practice-section .practice-audio-course-listen,
+html[data-theme="dark"] body #practice-section .practice-audio-course-open {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body #practice-section .practice-audio-course-icon,
+html[data-theme="dark"] body #practice-section .practice-audio-course-current {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] body #practice-section .practice-audio-course-icon {
+    color: var(--pl-primary-dark) !important;
+}
+
+/* Modal de Consultas IA */
+html[data-theme="dark"] body .ai-query-dialog,
+html[data-theme="dark"] body .ai-query-dialog > div,
+html[data-theme="dark"] body .ai-query-dialog .panel,
+html[data-theme="dark"] body .ai-query-dialog .ai-query-detail,
+html[data-theme="dark"] body .ai-query-image-dialog {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body .ai-query-dialog::backdrop,
+html[data-theme="dark"] body .ai-query-image-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.72) !important;
+}
+
+html[data-theme="dark"] body .ai-query-dialog *,
+html[data-theme="dark"] body .ai-query-image-dialog * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body .ai-query-dialog button,
+html[data-theme="dark"] body .ai-query-dialog input,
+html[data-theme="dark"] body .ai-query-dialog textarea,
+html[data-theme="dark"] body .ai-query-dialog select {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+/* Habilidades de Mi aprendizaje */
+html[data-theme="dark"] body #mysentences-section #skills-screen .skill-card,
+html[data-theme="dark"] body #mysentences-section #skills-screen .skill-badge,
+html[data-theme="dark"] body #mysentences-section #skills-screen .skill-progress-track,
+html[data-theme="dark"] body #mysentences-section #skills-screen .skill-progress-bar,
+html[data-theme="dark"] body #mysentences-section .skill-card,
+html[data-theme="dark"] body #mysentences-section .skill-badge,
+html[data-theme="dark"] body #mysentences-section .skill-progress-track,
+html[data-theme="dark"] body #mysentences-section .skill-progress-bar {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #mysentences-section .skill-card {
+    background: var(--pl-surface) !important;
+}
+
+html[data-theme="dark"] body #mysentences-section .skill-badge,
+html[data-theme="dark"] body #mysentences-section .skill-progress-track {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] body #mysentences-section .skill-progress-bar,
+html[data-theme="dark"] body #mysentences-section .skill-growing .skill-badge {
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] body #mysentences-section .skill-progress-track > span,
+html[data-theme="dark"] body #mysentences-section .skill-progress-bar {
+    background: var(--pl-primary) !important;
+}
