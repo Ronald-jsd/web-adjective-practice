@@ -1584,3 +1584,135 @@ html[data-theme="dark"] #mysentences-section .vocab-example-en {
 html[data-theme="dark"] #practice-section .practice-heading p {
     color: var(--pl-muted) !important;
 }
+
+/* ======================================================================
+ * FINAL DARK HAMMER: no fondos claros por hardcode, sombras claras,
+ * bordes claros, gradientes ni inset-white. Conserva todo el contenido.
+ * ====================================================================== */
+html[data-theme="dark"] body *:not(img):not(svg):not(canvas):not(iframe) {
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+/* Bordes claros hardcoded -> línea oscura. */
+html[data-theme="dark"] body * {
+    border-top-color: var(--pl-line) !important;
+    border-right-color: var(--pl-line) !important;
+    border-bottom-color: var(--pl-line) !important;
+    border-left-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] body *.border-transparent,
+html[data-theme="dark"] body .button.primary,
+html[data-theme="dark"] body .word-groups-view-button.active,
+html[data-theme="dark"] body .word-groups-member.active,
+html[data-theme="dark"] body .nav-tab.active,
+html[data-theme="dark"] body .tab.active {
+    border-top-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: var(--pl-primary) !important;
+    border-left-color: transparent !important;
+}
+
+/* No sombras claras. */
+html[data-theme="dark"] body * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body .panel,
+html[data-theme="dark"] body .category-card,
+html[data-theme="dark"] body .sentence-item,
+html[data-theme="dark"] body .exercise-card,
+html[data-theme="dark"] body .practice-controls,
+html[data-theme="dark"] body .practice-prompt,
+html[data-theme="dark"] body .nav-tab.active,
+html[data-theme="dark"] body .theme-toggle,
+html[data-theme="dark"] body .shadowing-config-button,
+html[data-theme="dark"] body .shadowing-word,
+html[data-theme="dark"] body .shadowing-score-panel,
+html[data-theme="dark"] body .word-groups-dialog,
+html[data-theme="dark"] body .verbs-table-view,
+html[data-theme="dark"] body table {
+    box-shadow: var(--pl-shadow) !important;
+}
+
+/* Botones de acción sin recuperar borde claro. */
+html[data-theme="dark"] body .button.primary,
+html[data-theme="dark"] body #practice-submit,
+html[data-theme="dark"] body .practice-listen-button,
+html[data-theme="dark"] body .practice-next-button,
+html[data-theme="dark"] body .practice-pane-tab.active,
+html[data-theme="dark"] body .word-groups-member.active,
+html[data-theme="dark"] body .word-groups-view-button.active {
+    border-top-color: var(--pl-primary) !important;
+    border-right-color: var(--pl-primary) !important;
+    border-bottom-color: var(--pl-primary) !important;
+    border-left-color: var(--pl-primary) !important;
+    box-shadow: var(--pl-shadow) !important;
+}
+
+/* Foco accesible conservado. */
+html[data-theme="dark"] body *:focus-visible {
+    outline: 3px solid var(--pl-primary-soft) !important;
+    outline-offset: 2px !important;
+}
+
+/* Tabla de verbos y cualquier tabla: nada blanco. */
+html[data-theme="dark"] body table,
+html[data-theme="dark"] body table thead,
+html[data-theme="dark"] body table tbody,
+html[data-theme="dark"] body table tfoot,
+html[data-theme="dark"] body table tr,
+html[data-theme="dark"] body table th,
+html[data-theme="dark"] body table td,
+html[data-theme="dark"] body table tr:nth-child(even),
+html[data-theme="dark"] body table tr:nth-child(odd),
+html[data-theme="dark"] body table tbody tr:nth-child(even),
+html[data-theme="dark"] body table tbody tr:nth-child(odd),
+html[data-theme="dark"] body table tbody tr:hover,
+html[data-theme="dark"] body table tbody tr:hover td,
+html[data-theme="dark"] body table th.adjective-word-col,
+html[data-theme="dark"] body table td.adjective-word-col {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] body table th,
+html[data-theme="dark"] body table thead tr,
+html[data-theme="dark"] body table thead th,
+html[data-theme="dark"] body table tbody tr:nth-child(even),
+html[data-theme="dark"] body table tbody tr:nth-child(even) td {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] body table tbody tr:hover td,
+html[data-theme="dark"] body table tbody tr:hover,
+html[data-theme="dark"] body table td.adjective-word-col,
+html[data-theme="dark"] body table tr:hover td.adjective-word-col {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+/* Práctica: paneles y sub-cards siempre oscuros. */
+html[data-theme="dark"] body #practice-section .practice-controls,
+html[data-theme="dark"] body #practice-section .practice-prompt,
+html[data-theme="dark"] body #practice-section .practice-card,
+html[data-theme="dark"] body #practice-section .practice-exercise,
+html[data-theme="dark"] body #practice-section .practice-category-sort,
+html[data-theme="dark"] body #practice-section .shadowing-pane,
+html[data-theme="dark"] body #practice-section .shadowing-workspace,
+html[data-theme="dark"] body #practice-section .shadowing-player-column,
+html[data-theme="dark"] body #practice-section .shadowing-transcript-bar,
+html[data-theme="dark"] body #practice-section .shadowing-library-card,
+html[data-theme="dark"] body #practice-section .shadowing-saved-item,
+html[data-theme="dark"] body #practice-section .shadowing-word,
+html[data-theme="dark"] body #practice-section .shadowing-config-state {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+}
