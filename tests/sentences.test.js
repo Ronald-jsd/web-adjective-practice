@@ -179,7 +179,8 @@ test("personal vocabulary is exposed as its own selectable practice category", (
         pronunciation: "/ˈfɪɡər aʊt/",
         spanish: "resolver",
         example_en: "I figured out the answer.",
-        example_es: "Resolví la respuesta."
+        example_es: "Resolví la respuesta.",
+        created_at: "2026-11-20T10:00:00.000Z"
     }])
     assert.equal(category.id, "personal-vocabulary")
     assert.equal(category.title, "Mi vocabulario")
@@ -189,8 +190,12 @@ test("personal vocabulary is exposed as its own selectable practice category", (
         "resolver",
         "I figured out the answer.",
         "Resolví la respuesta.",
-        "personal-vocabulary-vocab-1"
+        "personal-vocabulary-vocab-1",
+        0,
+        "",
+        "2026-11-20T10:00:00.000Z"
     ])
+    assert.equal(category.createdAt, new Date("2026-11-20T10:00:00.000Z").getTime())
 })
 
 test("sentence recommendation uses the existing AI provider to correct English and translate its meaning", async () => {

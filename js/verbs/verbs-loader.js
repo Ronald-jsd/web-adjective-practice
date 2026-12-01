@@ -82,7 +82,13 @@ export async function loadVerbsFromSupabase(forceRefresh = false) {
         // refrescando desde Supabase.
         if (!forceRefresh && isCatalogFresh('verbs')) {
             const cached = await readCachedRows(TABLES.verbs)
-            if (cached.length) {
+            // Las copias antiguas se guardaron sin created_at. Si falta la
+            // fecha no se puede ordenar por «Más recientes», así que se vuelve
+            // a descargar (una sola vez) para completar el espejo local.
+            const hasDates = cached.length > 0 && cached.every(row =>
+                row && Object.prototype.hasOwnProperty.call(row, 'created_at')
+            )
+            if (hasDates) {
                 allVerbs = cached
                 fromCache = true
             }

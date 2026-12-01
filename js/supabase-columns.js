@@ -80,5 +80,6 @@ export const PRACTICE_VERB_COLUMNS = [
     "pronunciation_noun",
     "translation_noun",
     "example_noun",
-    "example_noun_translation"
+    "example_noun_translation",
+    "created_at"
 ].join(",")

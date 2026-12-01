@@ -23,12 +23,19 @@ export function createAIPracticeCategory(queries) {
                 card.example_en.trim(),
                 card.example_es.trim(),
                 `ai-query-${query.id}-${index}`,
-                index
+                index,
+                "",
+                query.created_at || ""
             ];
         });
     });
 
     if (!items.length) return null;
+
+    const latestCreated = queries.reduce((latest, query) => {
+        const time = new Date(query.created_at || 0).getTime();
+        return Number.isFinite(time) && time > latest ? time : latest;
+    }, 0);
 
     return {
         id: AI_PRACTICE_CATEGORY_ID,
@@ -36,6 +43,7 @@ export function createAIPracticeCategory(queries) {
         subtitle: "Tarjetas y ejemplos de tus consultas guardadas",
         icon: "🤖",
         color: "bg-purple-100",
+        createdAt: latestCreated || null,
         subcategories: [{
             id: "ai-query-cards",
             title: "Tarjetas de IA",
@@ -54,10 +62,18 @@ export function createPersonalVocabularyPracticeCategory(vocabulary) {
             item.spanish.trim(),
             String(item.example_en || "").trim(),
             String(item.example_es || "").trim(),
-            `personal-vocabulary-${item.id}`
+            `personal-vocabulary-${item.id}`,
+            0,
+            "",
+            item.created_at || ""
         ]);
 
     if (!items.length) return null;
+
+    const latestCreated = vocabulary.reduce((latest, item) => {
+        const time = new Date(item.created_at || 0).getTime();
+        return Number.isFinite(time) && time > latest ? time : latest;
+    }, 0);
 
     return {
         id: "personal-vocabulary",
@@ -65,6 +81,7 @@ export function createPersonalVocabularyPracticeCategory(vocabulary) {
         subtitle: "Palabras y expresiones que guardaste en Mi aprendizaje",
         icon: "📚",
         color: "bg-emerald-100",
+        createdAt: latestCreated || null,
         subcategories: [{
             id: "personal-vocabulary-items",
             title: "Mi vocabulario",
@@ -147,7 +164,10 @@ export function createVerbPracticeCategory(verbs) {
                         getUsableValue(form.translation) || baseTranslation,
                         example,
                         getUsableValue(form.exampleSpanish) || exampleSpanishFromExample,
-                        `saved-verb-${verb.id}-${form.id}`
+                        `saved-verb-${verb.id}-${form.id}`,
+                        0,
+                        "",
+                        verb.created_at || ""
                     ];
                 });
         })
@@ -155,12 +175,18 @@ export function createVerbPracticeCategory(verbs) {
 
     if (!items.length) return null;
 
+    const latestCreated = verbs.reduce((latest, verb) => {
+        const time = new Date(verb.created_at || 0).getTime();
+        return Number.isFinite(time) && time > latest ? time : latest;
+    }, 0);
+
     return {
         id: VERB_PRACTICE_CATEGORY_ID,
         title: "Verbos guardados",
         subtitle: "Verbos disponibles en tu guía",
         icon: "📝",
         color: "bg-blue-100",
+        createdAt: latestCreated || null,
         subcategories: [{
             id: "saved-verb-cards",
             title: "Todos los verbos",
