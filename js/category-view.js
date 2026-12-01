@@ -8,34 +8,55 @@ import { renderGroupWordButton } from "./word-groups/modal.js";
 import { getFavoriteKey } from "./favorites.js";
 import { renderExampleLines, splitCatalogExamples } from "./search-utils.js";
 import { deriveAdjectiveDerivedFields, derivedDisplayCell } from "./adjective-derived.js";
+import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, combineComparators } from "./sorting.js";
 
 const SUBCAT_PAGE_SIZE_OPTIONS = [10, 15, 25, 50, 100];
 const SUBCAT_DEFAULT_PAGE_SIZE = 15;
 
-function sortItemsByStatus(items) {
-    const getStatusPriority = (itemId) => {
-        if (!itemId) return 3;
-        const status = store.wordStatusMap.get(itemId.toString()) || 0;
-        if (status === 2) return 0;  
-        if (status === 1) return 1;  
-        if (status === 3) return 2; 
-        return 3; 
-    };
+function statusPriority(item) {
+    const itemId = item?.[5] || item?.[6];
+    if (!itemId) return 3;
+    const status = store.wordStatusMap.get(itemId.toString()) || 0;
+    if (status === 2) return 0;
+    if (status === 1) return 1;
+    if (status === 3) return 2;
+    return 3;
+}
 
-    return [...items].sort((a, b) => {
-        const itemIdA = a[5] || a[6];  
-        const itemIdB = b[5] || b[6];
-        
-        const priorityA = getStatusPriority(itemIdA);
-        const priorityB = getStatusPriority(itemIdB);
-        
-        if (priorityA !== priorityB) {
-            return priorityA - priorityB;
-        }
-        
-        const sortA = a[7] || 0;
-        const sortB = b[7] || 0;
-        return sortA - sortB;
+/* Orden de aprendizaje: primero lo que hay que reforzar. El segundo criterio
+ * conserva el orden manual (sort_order) dentro de cada estado. */
+function compareItemsByLearning(a, b) {
+    const priorityA = statusPriority(a);
+    const priorityB = statusPriority(b);
+    if (priorityA !== priorityB) return priorityA - priorityB;
+    const orderA = a[7] || 0;
+    const orderB = b[7] || 0;
+    return orderA === orderB ? 0 : orderA - orderB;
+}
+
+function sortItemsByStatus(items) {
+    return [...items].sort(compareItemsByLearning);
+}
+
+const isFavoriteItem = item => store.favoriteSet.has(getFavoriteKey("adjective", item[5] || item[6]));
+const isCustomItem = item => String(item?.[5] ?? "").startsWith("custom_");
+
+/* Ordena después de aplicar el filtro de favoritos, así que cuando el usuario
+ * elige «★ Solo importantes» el orden se calcula únicamente con esos términos. */
+function sortCategoryItems(items) {
+    const choice = readSortChoice("category-items", "learning");
+    return sortByChoice(items, choice, {
+        "learning": compareItemsByLearning,
+        "word-asc": textAsc(item => item[0]),
+        "word-desc": textDesc(item => item[0]),
+        "spanish-asc": textAsc(item => item[2]),
+        "favorites-first": favoriteFirst(isFavoriteItem, compareItemsByLearning),
+        "personal-first": combineComparators(
+            (left, right) => (isCustomItem(left) ? 0 : 1) - (isCustomItem(right) ? 0 : 1),
+            compareItemsByLearning
+        ),
+        // «Orden de la guía» conserva la secuencia en la que llegaron los datos.
+        "guide": null
     });
 }
 
@@ -139,8 +160,6 @@ function openCategoryView(data) {
 
         let allItems = itemsOverride ? [...itemsOverride] : [...sub.items];
 
-        allItems = sortItemsByStatus(allItems);
-
         if (
             !itemsOverride &&
             store.currentUser &&
@@ -188,9 +207,7 @@ function openCategoryView(data) {
             });
 
             if (customItemsToAdd.length > 0) {
-                const sortedCustomItems = sortItemsByStatus(customItemsToAdd);
-                allItems = [...allItems, ...sortedCustomItems];
-                allItems = sortItemsByStatus(allItems);
+                allItems = [...allItems, ...customItemsToAdd];
             }
         }
 
@@ -199,6 +216,8 @@ function openCategoryView(data) {
                 store.favoriteSet.has(getFavoriteKey("adjective", item[5]))
             );
         }
+
+        allItems = sortCategoryItems(allItems);
 
         const pageSize =
             store.subcategoryPaginationState.pageSize || SUBCAT_DEFAULT_PAGE_SIZE;
@@ -345,6 +364,18 @@ function openCategoryView(data) {
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <label class="text-xs text-gray-600 flex items-center gap-2">
+                            <span>Ordenar</span>
+                            <select id="category-items-sort" class="border rounded-md px-2 py-1.5 bg-white text-sm">
+                                <option value="learning">Prioridad de aprendizaje</option>
+                                <option value="guide">Orden de la guía</option>
+                                <option value="word-asc">Inglés A–Z</option>
+                                <option value="word-desc">Inglés Z–A</option>
+                                <option value="spanish-asc">Español A–Z</option>
+                                <option value="favorites-first">★ Importantes primero</option>
+                                <option value="personal-first">✏️ Personales primero</option>
+                            </select>
+                        </label>
+                        <label class="text-xs text-gray-600 flex items-center gap-2">
                             <span>Mostrar</span>
                             <select id="adjective-favorite-filter" class="border rounded-md px-2 py-1.5 bg-white text-sm">
                                 <option value="all" ${store.adjectiveFavoritesOnly ? "" : "selected"}>Todos</option>
@@ -409,6 +440,16 @@ function openCategoryView(data) {
                 store.subcategoryPaginationState.currentPage = 1;
                 renderActiveContent();
             });
+
+            bindSortSelect(
+                document.getElementById("category-items-sort"),
+                "category-items",
+                "learning",
+                () => {
+                    store.subcategoryPaginationState.currentPage = 1;
+                    renderActiveContent();
+                }
+            );
 
             if (store.dragCleanup) {
                 store.dragCleanup();

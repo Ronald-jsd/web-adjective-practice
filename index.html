@@ -120,7 +120,7 @@
                         "gone")</span>
                 </div>
 
-                <div class="flex justify-center mt-3">
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-3">
                     <label for="adjective-global-favorite-filter" class="flex items-center gap-2 text-sm text-gray-600">
                         Mostrar:
                         <select id="adjective-global-favorite-filter" class="border border-gray-300 rounded-lg px-3 py-2 bg-white">
@@ -128,6 +128,17 @@
                             <option value="favorites">★ Solo favoritos 🔒</option>
                         </select>
                         <span id="adjective-favorite-login-hint" class="text-xs text-amber-700 hidden">Inicia sesión para ver tus favoritos</span>
+                    </label>
+                    <label for="categories-sort" class="flex items-center gap-2 text-sm text-gray-600">
+                        Ordenar:
+                        <select id="categories-sort" class="border border-gray-300 rounded-lg px-3 py-2 bg-white">
+                            <option value="guide">Orden de la guía</option>
+                            <option value="name-asc">Nombre A–Z</option>
+                            <option value="name-desc">Nombre Z–A</option>
+                            <option value="terms-desc">Más términos</option>
+                            <option value="terms-asc">Menos términos</option>
+                            <option value="personal-desc">Más personales</option>
+                        </select>
                     </label>
                 </div>
 
@@ -152,13 +163,27 @@
                         </h3>
                         <div class="flex items-center justify-between gap-3 flex-wrap">
                             <p class="text-sm text-amber-600" id="search-results-count"></p>
-                            <label for="adjective-search-favorite-filter" class="flex items-center gap-2 text-sm text-amber-800">
-                                Mostrar:
-                                <select id="adjective-search-favorite-filter" class="border border-amber-200 rounded-lg px-3 py-2 bg-white">
-                                    <option value="all">Todos</option>
-                                    <option value="favorites">★ Solo importantes</option>
-                                </select>
-                            </label>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <label for="search-results-sort" class="flex items-center gap-2 text-sm text-amber-800">
+                                    Ordenar:
+                                    <select id="search-results-sort" class="border border-amber-200 rounded-lg px-3 py-2 bg-white">
+                                        <option value="relevance">Relevancia</option>
+                                        <option value="word-asc">Inglés A–Z</option>
+                                        <option value="word-desc">Inglés Z–A</option>
+                                        <option value="spanish-asc">Español A–Z</option>
+                                        <option value="category-asc">Categoría A–Z</option>
+                                        <option value="status">Prioridad de aprendizaje</option>
+                                        <option value="favorites-first">★ Importantes primero</option>
+                                    </select>
+                                </label>
+                                <label for="adjective-search-favorite-filter" class="flex items-center gap-2 text-sm text-amber-800">
+                                    Mostrar:
+                                    <select id="adjective-search-favorite-filter" class="border border-amber-200 rounded-lg px-3 py-2 bg-white">
+                                        <option value="all">Todos</option>
+                                        <option value="favorites">★ Solo importantes</option>
+                                    </select>
+                                </label>
+                            </div>
                         </div>
                     </div>
                     <div class="overflow-x-auto">
@@ -330,6 +355,17 @@
                         <h3>Categorías</h3>
                         <span id="practice-category-count" class="practice-count"></span>
                     </div>
+                    <label for="practice-category-sort" class="practice-category-sort">
+                        Ordenar categorías
+                        <select id="practice-category-sort">
+                            <option value="guide">Orden de la guía</option>
+                            <option value="name-asc">Nombre A–Z</option>
+                            <option value="name-desc">Nombre Z–A</option>
+                            <option value="count-desc">Más elementos</option>
+                            <option value="count-asc">Menos elementos</option>
+                            <option value="selected-first">Seleccionadas primero</option>
+                        </select>
+                    </label>
                     <div id="practice-loading-indicator" class="ui-loading hidden" role="status" aria-live="polite"></div>
                     <div id="practice-category-list" class="practice-category-list"></div>
                     <details class="practice-import-panel">
@@ -620,7 +656,19 @@
                     <section class="shadowing-library panel" aria-label="Videos guardados">
                         <div class="shadowing-library-head">
                             <div><p class="practice-eyebrow">TU BIBLIOTECA</p><h3>Videos guardados</h3></div>
-                            <span id="shadowing-library-count" class="shadowing-progress">0</span>
+                            <div class="shadowing-library-head-actions">
+                                <label class="shadowing-library-sort">Ordenar
+                                    <select id="shadowing-library-sort">
+                                        <option value="newest">Más recientes</option>
+                                        <option value="oldest">Más antiguos</option>
+                                        <option value="title-asc">Título A–Z</option>
+                                        <option value="title-desc">Título Z–A</option>
+                                        <option value="sentences-desc">Más frases</option>
+                                        <option value="sentences-asc">Menos frases</option>
+                                    </select>
+                                </label>
+                                <span id="shadowing-library-count" class="shadowing-progress">0</span>
+                            </div>
                         </div>
                         <div id="shadowing-library-grid" class="shadowing-library-grid"></div>
                     </section>
@@ -755,7 +803,7 @@
                             <label>Notas <span class="optional">Opcional</span><textarea name="notes" rows="4" maxlength="2000" placeholder="Usos:&#10;- ...&#10;- ...&#10;Cuándo usarla:&#10;- ..."></textarea><small class="field-hint">Puedes escribir texto libre o secciones como «Usos:», «Cuándo usarla:» y «Errores comunes:». Se mostrarán ordenadas al guardar.</small></label>
                             <div class="form-actions"><button class="button primary" type="submit">Guardar frase</button><button class="button secondary hidden" id="cancel-edit" type="button">Cancelar edición</button><span class="save-note">Se guarda al instante en tu cuenta.</span></div>
                         </form>
-                        <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mis frases</h2></div><input id="search-input" class="search" type="search" placeholder="Buscar en mis frases…" aria-label="Buscar frases" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div>
+                        <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mis frases</h2></div><div class="list-controls"><label class="list-sort">Ordenar<select id="sentence-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="english-asc">Inglés A–Z</option><option value="english-desc">Inglés Z–A</option><option value="spanish-asc">Español A–Z</option><option value="next-review">Próximo repaso</option><option value="review-state">Estado de repaso</option><option value="most-practiced">Más practicadas</option></select></label><input id="search-input" class="search" type="search" placeholder="Buscar en mis frases…" aria-label="Buscar frases" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div></div>
                         <div id="sentence-list" class="sentence-list"></div>
                     </section>
                     <section id="vocabulary-screen" class="screen">
@@ -784,7 +832,7 @@
                             </label>
                             <div class="form-actions"><button class="button primary" type="submit">Guardar vocabulario</button><button class="button secondary hidden" id="cancel-vocabulary-edit" type="button">Cancelar edición</button></div>
                         </form>
-                        <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mi vocabulario</h2></div><input id="vocabulary-search-input" class="search" type="search" placeholder="Buscar en mi vocabulario…" aria-label="Buscar vocabulario" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div>
+                        <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mi vocabulario</h2></div><div class="list-controls"><label class="list-sort">Ordenar<select id="vocabulary-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="word-asc">Palabra A–Z</option><option value="word-desc">Palabra Z–A</option><option value="spanish-asc">Español A–Z</option><option value="example-first">Con ejemplo primero</option></select></label><input id="vocabulary-search-input" class="search" type="search" placeholder="Buscar en mi vocabulario…" aria-label="Buscar vocabulario" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div></div>
                         <div id="vocabulary-list" class="sentence-list"><div class="empty">Abre esta pestaña para cargar tu vocabulario.</div></div>
                     </section>
                     <section id="reading-screen" class="screen">
@@ -808,7 +856,7 @@
                             <small id="notion-embed-status" class="field-hint hidden" aria-live="polite"></small>
                             <div class="form-actions"><button class="button primary" type="submit">Guardar iframe</button><button class="button secondary hidden" id="cancel-notion-edit" type="button">Cancelar edición</button><span class="save-note">Solo enlaces <code>.notion.site</code> incrustables.</span></div>
                         </form>
-                        <div class="section-heading list-heading notion-embed-heading-row"><div><p class="eyebrow">TUS PÁGINAS</p><h2>Iframes guardados</h2></div><span id="notion-embed-count" class="tab-count">0</span></div>
+                        <div class="section-heading list-heading notion-embed-heading-row"><div><p class="eyebrow">TUS PÁGINAS</p><h2>Iframes guardados</h2></div><div class="notion-embed-heading-actions"><label class="list-sort">Ordenar<select id="notion-embed-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="title-asc">Título A–Z</option><option value="title-desc">Título Z–A</option><option value="embeddable-first">Con iframe primero</option></select></label><span id="notion-embed-count" class="tab-count">0</span></div></div>
                         <div id="notion-embed-list" class="notion-embed-list"><div class="empty">Cargando páginas de Notion…</div></div>
                     </section>
                     <section id="review-screen" class="screen">
@@ -863,10 +911,25 @@
                         <div
                             class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
                             <span id="verbs-search-count" class="text-sm text-gray-600">0 resultados</span>
-                            <button onclick="window.backToVerbCategories()"
-                                class="text-xs text-blue-500 hover:text-blue-700">
-                                ✕ Cerrar
-                            </button>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <label for="verbs-search-sort" class="flex items-center gap-2 text-sm text-gray-600">
+                                    Ordenar:
+                                    <select id="verbs-search-sort" class="border border-gray-300 rounded-lg px-3 py-2 bg-white">
+                                        <option value="relevance">Relevancia</option>
+                                        <option value="verb-asc">Verbo A–Z</option>
+                                        <option value="verb-desc">Verbo Z–A</option>
+                                        <option value="translation-asc">Traducción A–Z</option>
+                                        <option value="translation-desc">Traducción Z–A</option>
+                                        <option value="category-asc">Categoría A–Z</option>
+                                        <option value="category-desc">Categoría Z–A</option>
+                                        <option value="favorites-first">★ Importantes primero</option>
+                                    </select>
+                                </label>
+                                <button onclick="window.backToVerbCategories()"
+                                    class="text-xs text-blue-500 hover:text-blue-700">
+                                    ✕ Cerrar
+                                </button>
+                            </div>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm" id="verbs-search-table">
@@ -916,6 +979,19 @@
                     </div>
                 </div>
                 <div id="verbs-loading-indicator" class="ui-loading hidden" role="status" aria-live="polite"></div>
+                <div id="verbs-category-sort-row" class="mb-3 flex items-center justify-end">
+                    <label for="verbs-category-sort" class="flex items-center gap-2 text-sm text-gray-600">
+                        Ordenar categorías:
+                        <select id="verbs-category-sort" class="border border-gray-300 rounded-lg px-3 py-2 bg-white">
+                            <option value="guide">Orden de la guía</option>
+                            <option value="name-asc">Nombre A–Z</option>
+                            <option value="name-desc">Nombre Z–A</option>
+                            <option value="count-desc">Más verbos</option>
+                            <option value="count-asc">Menos verbos</option>
+                            <option value="favorites-first">★ Con importantes primero</option>
+                        </select>
+                    </label>
+                </div>
                 <div id="verbs-category-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <!-- Renderizado por JavaScript -->
                 </div>
@@ -930,7 +1006,20 @@
                             ← Volver
                         </button>
                         <h3 id="verbs-category-title" class="text-xl font-semibold text-gray-800"></h3>
-                        <span id="verbs-category-count" class="text-sm text-gray-500 ml-auto"></span>
+                        <label for="verbs-table-sort" class="ml-auto flex items-center gap-2 text-sm text-gray-600">
+                            Ordenar:
+                            <select id="verbs-table-sort" class="border border-gray-300 rounded-lg px-3 py-2 bg-white">
+                                <option value="guide">Orden de la guía</option>
+                                <option value="favorites-first">★ Importantes primero</option>
+                                <option value="verb-asc">Verbo A–Z</option>
+                                <option value="verb-desc">Verbo Z–A</option>
+                                <option value="translation-asc">Traducción A–Z</option>
+                                <option value="translation-desc">Traducción Z–A</option>
+                                <option value="category-asc">Categoría A–Z</option>
+                                <option value="category-desc">Categoría Z–A</option>
+                            </select>
+                        </label>
+                        <span id="verbs-category-count" class="text-sm text-gray-500"></span>
                     </div>
 
                     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">

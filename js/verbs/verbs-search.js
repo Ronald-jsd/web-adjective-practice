@@ -3,11 +3,11 @@ import { store } from '../config.js'
 import { showToast } from '../cache.js'
 import {
     verbsData, currentVerbCategory,
-    verbSortState, verbPaginationState,
+    verbPaginationState,
     setPaginationState
 } from './verbs-state.js'
-import { renderVerbTable, renderVerbCategories, openVerbCategory, showVerbAIPreview, VERB_FIELDS, buildVerbCell, decorateVerbCells } from './verbs-render.js'
-import { sortVerbs } from './verbs-sort.js'
+import { renderVerbTable, renderVerbCategories, openVerbCategory, showVerbAIPreview, VERB_FIELDS, buildVerbCell, decorateVerbCells, buildThead } from './verbs-render.js'
+import { applyVerbSort, getVerbSortChoice, syncVerbSortState } from './verbs-sort.js'
 import { renderVerbPagination } from './verbs-pagination.js'
 import { filterFavoriteVerbs } from './verbs-render.js'
 import { matchesSearchTerms } from '../search-utils.js'
@@ -30,6 +30,9 @@ window.searchVerbs = function () {
         if (view) view.classList.add('hidden')
         if (aiContainer) aiContainer.classList.add('hidden')
 
+        const sortRow = document.getElementById('verbs-category-sort-row')
+        if (sortRow) sortRow.classList.remove('hidden')
+
         const previewCard = document.getElementById('verbs-ai-preview-card')
         if (previewCard) previewCard.remove()
 
@@ -40,6 +43,9 @@ window.searchVerbs = function () {
 
     if (grid) grid.classList.add('hidden')
     if (view) view.classList.add('hidden')
+
+    const sortRow = document.getElementById('verbs-category-sort-row')
+    if (sortRow) sortRow.classList.add('hidden')
 
     const searchableFields = verb => [
         verb.verb, verb.translation, verb.past_simple, verb.pronunciation_ps,
@@ -55,7 +61,9 @@ window.searchVerbs = function () {
 
     console.log(`Resultados filtrados: ${results.length} verbos`)
 
-    results = sortVerbs(results, verbSortState.column, verbSortState.direction)
+    const sortChoice = getVerbSortChoice('search')
+    syncVerbSortState(sortChoice)
+    results = applyVerbSort(results, sortChoice)
 
     const totalPages = Math.ceil(results.length / verbPaginationState.itemsPerPage) || 1
     const currentPage = Math.min(verbPaginationState.currentPage, totalPages)
@@ -69,11 +77,7 @@ window.searchVerbs = function () {
 
     const thead = resultsContainer?.querySelector('thead')
     if (thead) {
-        thead.innerHTML = `<tr>
-            <th class="px-3 py-3 text-center text-xs font-bold text-gray-600 uppercase">Importante</th>
-            ${VERB_FIELDS.map(f => `<th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase">${f.label}</th>`).join('')}
-            <th class="px-3 py-3 text-center text-xs font-bold text-gray-600 uppercase">Acciones</th>
-        </tr>`
+        thead.innerHTML = buildThead(true)
     }
 
     if (aiContainer) {

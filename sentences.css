@@ -115,6 +115,19 @@
     .notion-embed-blocked-text{font-size:13px}
     .notion-embed-empty{min-height:120px;padding:20px 12px}
 }
+.list-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
+.list-sort{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+.list-sort select{max-width:190px;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#23352d;font:inherit}
+.notion-embed-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){
+    .list-controls{width:100%}
+    .list-sort{width:100%;justify-content:space-between}
+    .list-sort select{flex:1 1 auto;max-width:none;min-height:42px}
+    .list-controls .search{max-width:none}
+    .notion-embed-heading-actions{width:100%;justify-content:space-between}
+    .notion-embed-heading-actions .list-sort{width:auto;flex:1 1 auto}
+    .notion-embed-heading-actions .list-sort select{min-width:0}
+}
 
 /* Lectura y comprensión: solo afecta a Mi aprendizaje. */
 #mysentences-section .reading-kicker{color:var(--green);font-weight:800;letter-spacing:.06em;text-transform:uppercase}

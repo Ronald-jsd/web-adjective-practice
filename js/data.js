@@ -5,6 +5,7 @@ import { markCatalogFresh } from './catalog-freshness.js'
 import { CATEGORY_TREE_COLUMNS, CUSTOM_ITEM_COLUMNS } from './supabase-columns.js'
 import { showLoading, hideLoading } from './ui-status.js'
 import { cacheSnapshot, readSnapshot, readCachedRows, cacheRowsPreservingPending, TABLES } from './offline/cache.js'
+import { readSortChoice, sortByChoice, textAsc, textDesc, numberAsc, numberDesc, combineComparators } from './sorting.js'
 
 async function readLocalCategories() {
     return loadFromCache() || await readSnapshot('categories') || null
@@ -348,7 +349,27 @@ function renderCategories(data) {
         return
     }
 
-    data.forEach(cat => {
+    const cards = data.map(cat => {
+        const totalItems = cat.subcategories.reduce((acc, sub) => acc + sub.items.length, 0)
+        const customCount = cat.subcategories.reduce((acc, sub) =>
+            acc + (sub.items || []).filter(item =>
+                String(item?.[5] ?? '').startsWith('custom_')
+            ).length, 0)
+        return { cat, totalItems, customCount }
+    })
+
+    const sortChoice = readSortChoice('categories', 'guide')
+    const sortedCards = sortByChoice(cards, sortChoice, {
+        'name-asc': textAsc(row => row.cat.title),
+        'name-desc': textDesc(row => row.cat.title),
+        'terms-desc': combineComparators(numberDesc(row => row.totalItems), textAsc(row => row.cat.title)),
+        'terms-asc': combineComparators(numberAsc(row => row.totalItems), textAsc(row => row.cat.title)),
+        'personal-desc': combineComparators(numberDesc(row => row.customCount), textAsc(row => row.cat.title)),
+        // «Orden de la guía» conserva el orden recibido.
+        'guide': null
+    })
+
+    sortedCards.forEach(({ cat, totalItems, customCount }) => {
         const card = document.createElement('div')
         card.className = 'category-card bg-white border border-gray-200 rounded-2xl p-5 cursor-pointer text-center hover:border-gray-300 transition-all'
         card.onclick = () => {
@@ -356,12 +377,6 @@ function renderCategories(data) {
                 module.openCategoryView(cat)
             })
         }
-        const totalItems = cat.subcategories.reduce((acc, sub) => acc + sub.items.length, 0)
-
-        const customCount = cat.subcategories.reduce((acc, sub) =>
-            acc + (sub.items || []).filter(item =>
-                String(item?.[5] ?? '').startsWith('custom_')
-            ).length, 0)
         const hasCustomSub = customCount > 0
 
         card.innerHTML = `

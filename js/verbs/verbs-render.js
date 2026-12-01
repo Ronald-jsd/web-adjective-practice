@@ -7,7 +7,10 @@ import {
     setPaginationState
 } from './verbs-state.js'
 import { renderVerbPagination } from './verbs-pagination.js'
-import { sortVerbs } from './verbs-sort.js'
+import {
+    applyVerbSort, applyVerbCategorySort,
+    getVerbSortChoice, syncVerbSortState
+} from './verbs-sort.js'
 import { getFavoriteKey } from '../favorites.js'
 import { renderGroupWordButton } from '../word-groups/modal.js'
 
@@ -65,9 +68,9 @@ const SPANISH_FIELDS = new Set([
     'example_adj_translation', 'example_adv_translation', 'example_noun_translation'
 ])
 
-const SORTABLE_FIELDS = new Set(['verb', 'translation'])
+const SORTABLE_FIELDS = new Set(['verb', 'translation', 'category'])
 
-function buildThead(includeCategory = true) {
+export function buildThead(includeCategory = true) {
     const cols = VERB_FIELDS
         .filter(f => includeCategory || !f.isCategory)
         .map(f => {
@@ -243,7 +246,12 @@ export function renderVerbTable(verbs, includeCategory = true) {
     const tbody = document.getElementById('verbs-table-body')
     if (!tbody) return
 
+    // Primero se aplica el filtro de favoritos y después el orden elegido:
+    // así «★ Solo importantes» ordena únicamente lo que queda visible.
     verbs = filterFavoriteVerbs(verbs)
+    const choice = getVerbSortChoice('table')
+    syncVerbSortState(choice)
+    verbs = applyVerbSort(verbs, choice)
     const total = verbs?.length || 0
     const totalPages = Math.ceil(total / verbPaginationState.itemsPerPage) || 1
     const currentPage = Math.min(verbPaginationState.currentPage, totalPages)
@@ -289,13 +297,23 @@ export function renderVerbCategories() {
     grid.classList.remove('hidden')
     grid.innerHTML = ''
 
+    const sortRow = document.getElementById('verbs-category-sort-row')
+    if (sortRow) sortRow.classList.remove('hidden')
+
     if (verbCategories.length === 0) {
         grid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">No hay categorías disponibles</div>'
         return
     }
 
-    verbCategories.forEach(cat => {
-        const count = filterFavoriteVerbs(verbsData.filter(v => v.category === cat)).length
+    const rows = verbCategories.map(category => {
+        const visible = filterFavoriteVerbs(verbsData.filter(v => v.category === category))
+        const favorites = visible.filter(v => store.favoriteSet.has(getFavoriteKey('verb', v.id))).length
+        return { category, count: visible.length, favorites }
+    })
+
+    const sortedRows = applyVerbCategorySort(rows, getVerbSortChoice('category-grid'))
+
+    sortedRows.forEach(({ category: cat, count }) => {
         const card = document.createElement('div')
         card.className = 'category-card bg-white border border-gray-200 rounded-2xl p-5 cursor-pointer text-center hover:border-gray-300'
         card.innerHTML = `
@@ -319,6 +337,9 @@ export function openVerbCategory(category) {
     const view = document.getElementById('verbs-table-view')
     if (grid) grid.classList.add('hidden')
     if (view) view.classList.remove('hidden')
+
+    const sortRow = document.getElementById('verbs-category-sort-row')
+    if (sortRow) sortRow.classList.add('hidden')
 
     const title = document.getElementById('verbs-category-title')
     if (title) title.textContent = `📂 Categoría: ${category} (${filterFavoriteVerbs(filtered).length} verbos)`
@@ -355,6 +376,9 @@ window.showAllVerbs = function () {
     if (resultsContainer) resultsContainer.classList.add('hidden')
     if (view) view.classList.remove('hidden')
 
+    const sortRow = document.getElementById('verbs-category-sort-row')
+    if (sortRow) sortRow.classList.add('hidden')
+
     const title = document.getElementById('verbs-category-title')
     if (title) title.textContent = `📚 Todos los verbos (${filterFavoriteVerbs(verbsData).length} total)`
 
@@ -367,8 +391,7 @@ window.showAllVerbs = function () {
     setCurrentVerbCategory(null)
     setCurrentViewVerbs([...verbsData])
 
-    const sorted = sortVerbs(currentViewVerbs, verbSortState.column, verbSortState.direction)
-    renderVerbTable(sorted)
+    renderVerbTable(currentViewVerbs)
 }
 
 export function showVerbAIPreview(data, query) {

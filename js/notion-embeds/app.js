@@ -3,6 +3,7 @@ import { isAuthError, loginRequiredMessage, requireSession } from "../auth-requi
 import { createNotionEmbedRepository } from "./repository.js"
 import { normalizeNotionUrl, normalizeTitle, notionEmbedUrlFromUrl } from "./model.js"
 import { loadingMarkup } from "../ui-status.js"
+import { bindSortSelect, readSortChoice, sortByChoice, textAsc, textDesc, dateAsc, dateDesc, combineComparators } from "../sorting.js"
 
 const byId = id => document.getElementById(id)
 let initialized = false
@@ -76,7 +77,16 @@ function renderEmbeds() {
     if (!list) return
     list.replaceChildren()
 
-    const embeds = state.embeds || []
+    const embeds = sortByChoice(state.embeds || [], readSortChoice("notion-embeds", "newest"), {
+        "newest": dateDesc(embed => embed.createdAt),
+        "oldest": dateAsc(embed => embed.createdAt),
+        "title-asc": combineComparators(textAsc(embed => embed.title), textAsc(embed => embed.url)),
+        "title-desc": combineComparators(textDesc(embed => embed.title), textAsc(embed => embed.url)),
+        "embeddable-first": combineComparators(
+            (left, right) => (notionEmbedUrlFromUrl(left.url) ? 0 : 1) - (notionEmbedUrlFromUrl(right.url) ? 0 : 1),
+            dateDesc(embed => embed.createdAt)
+        )
+    })
     if (count) count.textContent = String(embeds.length)
 
     if (!state.user) {
@@ -245,6 +255,12 @@ function setupEvents() {
         }
     })
     byId("cancel-notion-edit")?.addEventListener("click", resetForm)
+    bindSortSelect(
+        byId("notion-embed-sort"),
+        "notion-embeds",
+        "newest",
+        renderEmbeds
+    )
     document.querySelectorAll('.tab[data-screen="notion"]').forEach(tab => tab.addEventListener("click", () => {
         loadEmbeds().catch(error => console.warn("[notion-embeds] Error al recargar las páginas:", error))
     }))

@@ -22,6 +22,8 @@ import { initPWA } from "./pwa.js";
 import { initOfflineSync, startAutoSync } from "./offline/sync.js";
 import { initSyncStatus } from "./offline/status.js";
 import { initializeDailyStudy } from "./daily-study-ui.js";
+import { bindSortSelect } from "./sorting.js";
+import { initVerbSortControls } from "./verbs/verbs-sort.js";
 
 window.toggleVocabularyFavorite = (itemType, itemId) =>
     toggleFavorite(supabase, itemType, itemId);
@@ -136,6 +138,26 @@ function setupEventListeners() {
     };
 
     adjectiveFilters.forEach(select => select.addEventListener("change", () => setAdjectiveFavoriteFilter(select.value, select)));
+
+    bindSortSelect(
+        document.getElementById("categories-sort"),
+        "categories",
+        "guide",
+        () => {
+            const searchResults = document.getElementById("search-results");
+            const categoryView = document.getElementById("category-view");
+            if (searchResults && !searchResults.classList.contains("hidden")) {
+                window.refreshSearchResults?.();
+            } else if (categoryView && !categoryView.classList.contains("hidden")) {
+                // La tabla de una categoría tiene su propio selector.
+                return;
+            } else {
+                renderCategories(store.categoriesData);
+            }
+        }
+    );
+
+    initVerbSortControls();
 
     if (searchInput) {
         searchInput.addEventListener("input", async (e) => {

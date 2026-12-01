@@ -27,6 +27,7 @@ import {
     isDue,
     MASTERY_THRESHOLD
 } from "./speaking-practice.js"
+import { bindSortSelect, readSortChoice, sortByChoice, textAsc, textDesc, dateAsc, dateDesc, numberAsc, numberDesc, combineComparators } from "../sorting.js"
 
 let initialized = false
 let switchPracticePane = () => {}
@@ -284,23 +285,41 @@ function recordingsFor(index = state.currentIndex) {
     return state.recordings.get(recordingKey(index)) || null
 }
 
-async function refreshLessons(selectedId = "") {
-    const user = await ensureUser()
+function sortedLessons() {
+    const title = lesson => lesson.title || `Lección ${lesson.videoId || ""}`
+    const sentenceCount = lesson => lesson.transcript?.length || 0
+    return sortByChoice(state.lessons || [], readSortChoice("shadowing-library", "newest"), {
+        "newest": combineComparators(dateDesc(lesson => lesson.createdAt), textAsc(title)),
+        "oldest": combineComparators(dateAsc(lesson => lesson.createdAt), textAsc(title)),
+        "title-asc": combineComparators(textAsc(title), dateDesc(lesson => lesson.createdAt)),
+        "title-desc": combineComparators(textDesc(title), dateDesc(lesson => lesson.createdAt)),
+        "sentences-desc": combineComparators(numberDesc(sentenceCount), textAsc(title)),
+        "sentences-asc": combineComparators(numberAsc(sentenceCount), textAsc(title))
+    })
+}
+
+function fillLessonPicker(selectedId = "") {
     const select = byId("shadowing-lessons")
     if (!select) return
-    state.lessons = user && shadowingRepository ? await shadowingRepository.list(user.id) : []
     select.replaceChildren()
     const fresh = document.createElement("option")
     fresh.value = ""
     fresh.textContent = "Nueva lección"
     select.append(fresh)
-    for (const lesson of state.lessons) {
+    for (const lesson of sortedLessons()) {
         const option = document.createElement("option")
         option.value = lesson.id
         option.textContent = lesson.title || `Lección ${lesson.videoId}`
         select.append(option)
     }
     if (selectedId) select.value = selectedId
+}
+
+async function refreshLessons(selectedId = "") {
+    const user = await ensureUser()
+    if (!byId("shadowing-lessons")) return
+    state.lessons = user && shadowingRepository ? await shadowingRepository.list(user.id) : []
+    fillLessonPicker(selectedId)
     renderLessonLibrary()
 }
 
@@ -317,7 +336,7 @@ function renderLessonLibrary() {
         grid.append(empty)
         return
     }
-    for (const lesson of state.lessons) {
+    for (const lesson of sortedLessons()) {
         const card = document.createElement("article")
         card.className = "shadowing-library-card"
         card.dataset.lessonId = lesson.id
@@ -2298,6 +2317,15 @@ export async function initializeShadowing(supabase) {
     wireEvents()
     setupPracticePaneTabs()
     renderTranscriptConfig()
+    bindSortSelect(
+        byId("shadowing-library-sort"),
+        "shadowing-library",
+        "newest",
+        () => {
+            fillLessonPicker(byId("shadowing-lessons")?.value || "")
+            renderLessonLibrary()
+        }
+    )
     state.user = await resolveSessionUser(supabaseClient)
     window.startShadowingSentence = openSpeakingPhrase
     await refreshLessons().catch(error => console.warn("[shadowing] No se pudieron cargar las lecciones:", error))

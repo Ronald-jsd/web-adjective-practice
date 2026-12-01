@@ -31,6 +31,7 @@ import { isCatalogFresh, markCatalogFresh } from "./catalog-freshness.js";
 import { createQuestionPracticeCategory, QUESTION_PRACTICE_CATEGORY_ID } from "./questions/model.js";
 import { CUSTOM_ITEM_COLUMNS, PRACTICE_VERB_COLUMNS } from "./supabase-columns.js";
 import { isOnline } from "./offline/sync.js";
+import { readSortChoice, bindSortSelect, sortByChoice, textAsc, textDesc, numberAsc, numberDesc, combineComparators } from "./sorting.js";
 
 const PROGRESS_STORAGE_KEY = "vocabulary_practice_progress_v1";
 const CATEGORY_SELECTION_STORAGE_KEY = "practice_selected_categories_v1";
@@ -74,6 +75,8 @@ let practiceVocabularyCache = null;
 let practiceVocabularyUserId = null;
 let practiceNotionCache = null;
 let practiceNotionUserId = null;
+let lastRenderedPracticeCategories = [];
+let practiceCategorySortBound = false;
 
 function getAudioSessionScope() {
     return `${audioCourseFilter}:${[...selectedCategories].sort().join(",")}`;
@@ -552,10 +555,27 @@ function clearFeedback() {
     }
 }
 
+function sortPracticeCategories(categories) {
+    const isSelected = category => selectedCategories.has(String(category.id));
+    return sortByChoice(categories, readSortChoice("practice-categories", "guide"), {
+        "guide": null,
+        "name-asc": textAsc(category => category.title),
+        "name-desc": textDesc(category => category.title),
+        "count-desc": combineComparators(numberDesc(category => category.itemCount), textAsc(category => category.title)),
+        "count-asc": combineComparators(numberAsc(category => category.itemCount), textAsc(category => category.title)),
+        "selected-first": combineComparators(
+            (left, right) => (isSelected(left) ? 0 : 1) - (isSelected(right) ? 0 : 1),
+            textAsc(category => category.title)
+        )
+    });
+}
+
 function updateCategoryChoices(categories) {
     const list = document.getElementById("practice-category-list");
     const count = document.getElementById("practice-category-count");
     if (!list) return;
+
+    lastRenderedPracticeCategories = categories;
 
     const available = categories.map(category => ({
         ...category,
@@ -567,6 +587,8 @@ function updateCategoryChoices(categories) {
             FAVORITE_ADJECTIVES_PRACTICE_CATEGORY_ID,
             FAVORITE_VERBS_PRACTICE_CATEGORY_ID
         ].includes(String(category.id)));
+
+    const orderedCategories = sortPracticeCategories(available);
 
     const availableIds = new Set(available.map(category => String(category.id)));
     let savedCategoryIds = null;
@@ -615,7 +637,7 @@ function updateCategoryChoices(categories) {
     masterLabel.append(master, masterName);
     list.appendChild(masterLabel);
 
-    available.forEach(category => {
+    orderedCategories.forEach(category => {
         const label = document.createElement("label");
         label.className = "practice-category-option";
         const checkbox = document.createElement("input");
@@ -857,6 +879,15 @@ async function initializePractice(categories = [], options = {}) {
     if (initialized) stopAudioCourse();
     practiceSourceCategories = categories;
     practiceSourceOptions = options;
+    if (!practiceCategorySortBound) {
+        practiceCategorySortBound = true;
+        bindSortSelect(
+            document.getElementById("practice-category-sort"),
+            "practice-categories",
+            "guide",
+            () => updateCategoryChoices(lastRenderedPracticeCategories)
+        );
+    }
     const userId = options.userId || null;
     if (practiceSentencesUserId !== userId) {
         practiceSentencesCache = null;

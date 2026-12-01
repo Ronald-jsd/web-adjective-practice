@@ -15,6 +15,7 @@ import { buildReadingQuestion, checkReadingAnswer, readingAnswerText, readingSou
 import { buildDictation, checkDictation, dictationSourceCount } from "../practice/dictation.js"
 import { buildSkillsSummary, readPracticeStats, recordPracticeResult, READING_STATS_STORAGE, DICTATION_STATS_STORAGE } from "../practice/skills-panel.js"
 import { readBestAttempts } from "../shadowing/speaking-practice.js"
+import { bindSortSelect, readSortChoice, sortByChoice, textAsc, textDesc, dateAsc, dateDesc, numberDesc, combineComparators } from "../sorting.js"
 
 const repository = createSentenceRepository(supabase)
 const state = { user: null, sentences: [], vocabulary: null, review: null, reviewLogs: [], reviewCards: [], settings: loadReviewSettings() }
@@ -23,6 +24,51 @@ const dictationState = { index: 0, question: null, answered: false }
 const byId = id => document.getElementById(id)
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])
 const VOCABULARY_AI_HINT = "Escribe la palabra en español y la IA completará el inglés, la pronunciación, el significado y los ejemplos. Puedes elegir si también completa las notas."
+
+const REVIEW_STATE_PRIORITY = { learning: 0, relearning: 1, new: 2, review: 3, mastered: 4 }
+
+function sortedSentences(items) {
+    return sortByChoice(items, readSortChoice("sentences", "newest"), {
+        "newest": dateDesc(sentence => sentence.createdAt),
+        "oldest": dateAsc(sentence => sentence.createdAt),
+        "english-asc": textAsc(sentence => sentence.englishText),
+        "english-desc": textDesc(sentence => sentence.englishText),
+        "spanish-asc": combineComparators(
+            textAsc(sentence => sentence.spanishTranslation),
+            textAsc(sentence => sentence.englishText)
+        ),
+        "next-review": combineComparators(
+            dateAsc(sentence => sentence.nextReviewAt),
+            textAsc(sentence => sentence.englishText)
+        ),
+        "review-state": combineComparators(
+            (left, right) => (REVIEW_STATE_PRIORITY[left.memoryState] ?? 9) - (REVIEW_STATE_PRIORITY[right.memoryState] ?? 9),
+            dateAsc(sentence => sentence.nextReviewAt),
+            textAsc(sentence => sentence.englishText)
+        ),
+        "most-practiced": combineComparators(
+            numberDesc(sentence => sentence.totalAttempts),
+            textAsc(sentence => sentence.englishText)
+        )
+    })
+}
+
+function sortedVocabulary(items) {
+    return sortByChoice(items, readSortChoice("personal-vocabulary", "newest"), {
+        "newest": dateDesc(vocabulary => vocabulary.created_at),
+        "oldest": dateAsc(vocabulary => vocabulary.created_at),
+        "word-asc": textAsc(vocabulary => vocabulary.word),
+        "word-desc": textDesc(vocabulary => vocabulary.word),
+        "spanish-asc": combineComparators(
+            textAsc(vocabulary => vocabulary.spanish),
+            textAsc(vocabulary => vocabulary.word)
+        ),
+        "example-first": combineComparators(
+            (left, right) => (left.example_en ? 0 : 1) - (right.example_en ? 0 : 1),
+            textAsc(vocabulary => vocabulary.word)
+        )
+    })
+}
 
 function showNotice(message, isError = false) {
     const notice = byId("notice")
@@ -926,11 +972,12 @@ function renderAll() {
 
 function filteredSentences() {
     const query = byId("search-input").value.trim().toLowerCase()
-    return state.sentences.filter(sentence => `${sentence.englishText} ${sentence.spanishTranslation} ${sentence.grammarPattern} ${sentence.grammarPatternTranslation} ${sentence.notes} ${sentence.topicTags.join(" ")}`.toLowerCase().includes(query))
+    const matches = state.sentences.filter(sentence => `${sentence.englishText} ${sentence.spanishTranslation} ${sentence.grammarPattern} ${sentence.grammarPatternTranslation} ${sentence.notes} ${sentence.topicTags.join(" ")}`.toLowerCase().includes(query))
+    return sortedSentences(matches)
 }
 
 function filteredVocabulary() {
-    return filterVocabulary(state.vocabulary || [], byId("vocabulary-search-input").value)
+    return sortedVocabulary(filterVocabulary(state.vocabulary || [], byId("vocabulary-search-input").value))
 }
 
 function beginEdit(sentence) {
@@ -1080,6 +1127,18 @@ function setupEvents() {
     byId("cancel-edit").addEventListener("click", resetForm)
     byId("search-input").addEventListener("input", () => renderSentenceList(filteredSentences()))
     byId("vocabulary-search-input").addEventListener("input", renderVocabularyList)
+    bindSortSelect(
+        byId("sentence-sort"),
+        "sentences",
+        "newest",
+        () => renderSentenceList(filteredSentences())
+    )
+    bindSortSelect(
+        byId("vocabulary-sort"),
+        "personal-vocabulary",
+        "newest",
+        renderVocabularyList
+    )
     byId("sentence-form").addEventListener("submit", async event => {
         event.preventDefault()
         const form = event.currentTarget

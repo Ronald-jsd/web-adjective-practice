@@ -7,6 +7,7 @@ import { getFavoriteKey } from './favorites.js'
 import { matchesSearchTerms, renderExampleLines, splitCatalogExamples } from './search-utils.js'
 import { isSignedIn } from './auth-required.js'
 import { deriveAdjectiveDerivedFields, derivedDisplayCell } from './adjective-derived.js'
+import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, combineComparators } from './sorting.js'
 
 const PAGE_SIZE_OPTIONS = [10, 15, 25, 50, 100]
 const DEFAULT_PAGE_SIZE = 15
@@ -180,6 +181,38 @@ export function setSearchMode(mode) {
     }
 }
 
+function searchStatusPriority(item) {
+    const status = store.wordStatusMap.get(String(item?.id ?? '')) || 0
+    if (status === 2) return 0
+    if (status === 1) return 1
+    if (status === 3) return 2
+    return 3
+}
+
+/* Los resultados ya vienen filtrados por «★ Solo importantes» cuando ese
+ * filtro está activo; este orden se aplica sobre lo que queda visible. */
+function sortedSearchResults() {
+    const choice = readSortChoice('search-results', 'relevance')
+    const isFavorite = item => store.favoriteSet.has(getFavoriteKey('adjective', item.id))
+    return sortByChoice(store.currentSearchResults, choice, {
+        'word-asc': textAsc(item => item.word),
+        'word-desc': textDesc(item => item.word),
+        'spanish-asc': combineComparators(textAsc(item => item.spanish), textAsc(item => item.word)),
+        'category-asc': combineComparators(
+            textAsc(item => item.category),
+            textAsc(item => item.subcategory),
+            textAsc(item => item.word)
+        ),
+        'status': combineComparators(
+            (left, right) => searchStatusPriority(left) - searchStatusPriority(right),
+            textAsc(item => item.word)
+        ),
+        'favorites-first': favoriteFirst(isFavorite, textAsc(item => item.word)),
+        // «Relevancia» mantiene el orden natural de la búsqueda.
+        'relevance': null
+    })
+}
+
 function renderSearchResults() {
     const grid = document.getElementById('categories-grid')
     const searchDiv = document.getElementById('search-results')
@@ -195,7 +228,8 @@ function renderSearchResults() {
     searchDiv.classList.remove('hidden')
 
     const pageSize = store.searchPaginationState.pageSize || DEFAULT_PAGE_SIZE
-    const totalResults = store.currentSearchResults.length
+    const orderedResults = sortedSearchResults()
+    const totalResults = orderedResults.length
     const totalPages = Math.ceil(totalResults / pageSize) || 1
 
     if (store.searchPaginationState.currentPage > totalPages) {
@@ -203,7 +237,7 @@ function renderSearchResults() {
     }
 
     const start = (store.searchPaginationState.currentPage - 1) * pageSize
-    const pageResults = store.currentSearchResults.slice(start, start + pageSize)
+    const pageResults = orderedResults.slice(start, start + pageSize)
 
     const countEl = document.getElementById('search-results-count')
     const favoriteValue = store.adjectiveFavoritesOnly ? 'favorites' : 'all'
@@ -509,6 +543,17 @@ function initSearchPaginationState() {
 export function initSearchModeListeners() {
     const partialBtn = document.getElementById('search-mode-partial')
     const exactBtn = document.getElementById('search-mode-exact')
+
+    bindSortSelect(
+        document.getElementById('search-results-sort'),
+        'search-results',
+        'relevance',
+        () => {
+            store.searchPaginationState.currentPage = 1
+            const searchDiv = document.getElementById('search-results')
+            if (searchDiv && !searchDiv.classList.contains('hidden')) renderSearchResults()
+        }
+    )
 
     console.log('Inicializando listeners de búsqueda...')
     console.log('partialBtn:', partialBtn)

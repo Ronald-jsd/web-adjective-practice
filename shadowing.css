@@ -576,6 +576,9 @@
 /* Biblioteca */
 .shadowing-library { margin-top: 2px; padding: 20px 22px; border-radius: 20px }
 .shadowing-library-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.shadowing-library-head-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.shadowing-library-sort { display: flex; align-items: center; gap: 6px; color: #7d8f84; font: 700 11px "DM Sans", sans-serif }
+.shadowing-library-sort select { min-height: 34px; padding: 5px 8px; border: 1px solid var(--sh-border); border-radius: 9px; background: #fff; color: var(--sh-ink); font: inherit }
 .shadowing-library-head .practice-eyebrow { color: var(--sh-accent) }
 .shadowing-library-head h3 { margin: 3px 0 0; color: var(--sh-ink); font: 800 18px Manrope, sans-serif }
 .shadowing-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px }
@@ -657,6 +660,9 @@
 }
 
 @media (max-width: 600px) {
+    .shadowing-library-head { align-items: flex-start; flex-direction: column }
+    .shadowing-library-head-actions { width: 100%; justify-content: space-between }
+    .shadowing-library-sort select { min-height: 40px }
     .shadowing-pane { gap: 16px; padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
     .shadowing-player-column { display: block }
     .shadowing-player-column > * { margin-bottom: 16px }

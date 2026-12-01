@@ -14,7 +14,8 @@ export let verbPaginationState = {
 
 export let verbSortState = {
     column: 'verb',
-    direction: 'asc'
+    direction: 'asc',
+    mode: 'column'
 }
 
 export function setVerbsData(data) { verbsData = data }
