@@ -783,10 +783,28 @@ html[data-theme="dark"] a:hover {
     color: var(--pl-primary);
 }
 
+html[data-theme="dark"] .nav-tabs,
+html[data-theme="dark"] .tabs {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] .nav-tab.active,
+html[data-theme="dark"] .tab.active {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+    box-shadow: var(--pl-shadow) !important;
+}
+
+html[data-theme="dark"] .nav-tab:hover,
+html[data-theme="dark"] .tab:hover {
+    background: var(--pl-surface-soft) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
 html[data-theme="dark"] .is-favorite,
-html[data-theme="dark"] .favorite-toggle.is-favorite,
-html[data-theme="dark"] .tab.active,
-html[data-theme="dark"] .nav-tab.active {
+html[data-theme="dark"] .favorite-toggle.is-favorite {
     color: var(--pl-primary-dark) !important;
 }
 
@@ -819,6 +837,60 @@ html[data-theme="dark"] #mysentences-section h1,
 html[data-theme="dark"] #mysentences-section h2,
 html[data-theme="dark"] #mysentences-section h3 {
     color: var(--pl-ink) !important;
+}
+
+/* No dejar superficies claras dentro de Mi aprendizaje. */
+html[data-theme="dark"] #mysentences-section .topic-chip span {
+    background: var(--pl-surface) !important;
+    color: var(--pl-muted) !important;
+    border-color: var(--pl-line-strong) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .topic-chip input:checked + span {
+    background: var(--pl-primary-softer) !important;
+    color: var(--pl-primary-dark) !important;
+    border-color: var(--pl-primary) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .icon-button,
+html[data-theme="dark"] #mysentences-section .icon-button.delete,
+html[data-theme="dark"] #mysentences-section .notion-embed-actions .icon-button,
+html[data-theme="dark"] #mysentences-section .vocab-notes-tab,
+html[data-theme="dark"] #mysentences-section .button.secondary,
+html[data-theme="dark"] #mysentences-section .list-sort select {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .icon-button:hover,
+html[data-theme="dark"] #mysentences-section .vocab-notes-tab:hover,
+html[data-theme="dark"] #mysentences-section .button.secondary:hover {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .notion-embed-card,
+html[data-theme="dark"] #mysentences-section .notion-embed-note,
+html[data-theme="dark"] #mysentences-section .notion-embed-frame,
+html[data-theme="dark"] #mysentences-section .skill-card,
+html[data-theme="dark"] #mysentences-section .practice-sentence-card,
+html[data-theme="dark"] #mysentences-section .reading-option,
+html[data-theme="dark"] #mysentences-section .sentence-item,
+html[data-theme="dark"] #mysentences-section .mistake-item,
+html[data-theme="dark"] #mysentences-section .stat,
+html[data-theme="dark"] #mysentences-section .empty,
+html[data-theme="dark"] #mysentences-section .auth-panel {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .notice {
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark) !important;
 }
 
 /* Tablas: columna de palabra y bordes en oscuro. */
