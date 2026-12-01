@@ -989,3 +989,288 @@ html[data-theme="dark"] .theme-toggle:hover {
 html[data-theme="dark"] .theme-toggle:focus-visible {
     outline-color: var(--pl-primary-soft);
 }
+
+/* ======================================================================
+ * Refuerzo global oscuro: nada claro por clases hardcoded + sombras.
+ * ====================================================================== */
+
+html[data-theme="dark"] {
+    --sh-ink: var(--pl-ink);
+    --sh-ink-soft: var(--pl-muted);
+    --sh-primary: var(--pl-primary);
+    --sh-primary-dark: var(--pl-primary-dark);
+    --sh-primary-soft: var(--pl-primary-softer);
+    --sh-accent: var(--pl-primary-dark);
+    --sh-accent-soft: var(--pl-primary-softer);
+    --sh-surface: var(--pl-surface);
+    --sh-canvas: var(--pl-bg);
+    --sh-border: var(--pl-line);
+    --sh-border-strong: var(--pl-line-strong);
+    --sh-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.22);
+    --sh-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.30), 0 12px 30px rgba(0, 0, 0, 0.28);
+    --sh-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.40), 0 24px 60px rgba(0, 0, 0, 0.35);
+    --line: var(--pl-line);
+    --muted: var(--pl-muted);
+    --green: var(--pl-primary);
+    --green-dark: var(--pl-primary-dark);
+    --rust: var(--pl-primary-dark);
+    --surface: var(--pl-surface);
+    --soft: var(--pl-primary-softer);
+}
+
+html[data-theme="dark"] * {
+    text-shadow: none !important;
+}
+
+/* Superficies claras hardcoded en estilos propios. */
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .notice.error,
+html[data-theme="dark"] .recommendation-panel,
+html[data-theme="dark"] .vocab-example,
+html[data-theme="dark"] .sentence-pattern,
+html[data-theme="dark"] .notion-embed-header,
+html[data-theme="dark"] .notion-embed-note,
+html[data-theme="dark"] .practice-empty,
+html[data-theme="dark"] .notice.error,
+html[data-theme="dark"] #mysentences-section .reading-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .dictation-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .practice-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .reading-option.is-wrong,
+html[data-theme="dark"] #mysentences-section .reading-cloze-form input.is-wrong,
+html[data-theme="dark"] #mysentences-section .dictation-word.near,
+html[data-theme="dark"] #mysentences-section .dictation-word.miss,
+html[data-theme="dark"] #mysentences-section .skill-growing .skill-badge,
+html[data-theme="dark"] #mysentences-section .reading-option:hover:not(:disabled) {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .reading-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .dictation-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .practice-feedback.incorrect,
+html[data-theme="dark"] #mysentences-section .reading-option.is-wrong,
+html[data-theme="dark"] #mysentences-section .dictation-word.miss {
+    color: var(--pl-danger) !important;
+    border-color: var(--pl-danger) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .notice.error {
+    background: rgba(248, 113, 113, 0.12) !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+    color: #fecaca !important;
+}
+
+/* Texto purpúrea restante. */
+html[data-theme="dark"] .text-purple-600,
+html[data-theme="dark"] .text-purple-700,
+html[data-theme="dark"] .text-purple-800,
+html[data-theme="dark"] .text-green-600,
+html[data-theme="dark"] .text-green-700,
+html[data-theme="dark"] .text-blue-600,
+html[data-theme="dark"] .text-blue-700,
+html[data-theme="dark"] .text-amber-600,
+html[data-theme="dark"] .text-amber-700,
+html[data-theme="dark"] .text-orange-600,
+html[data-theme="dark"] .text-orange-700 {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] .text-red-500,
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-rose-500,
+html[data-theme="dark"] .text-rose-600,
+html[data-theme="dark"] .text-rose-700,
+html[data-theme="dark"] .feedback.bad,
+html[data-theme="dark"] .mistake-item strong,
+html[data-theme="dark"] .icon-button.delete,
+html[data-theme="dark"] .word-groups-status.error,
+html[data-theme="dark"] .word-groups-word-status.error {
+    color: var(--pl-danger) !important;
+}
+
+/* Paneles de diálogo y grupos. */
+html[data-theme="dark"] .word-groups-dialog,
+html[data-theme="dark"] .word-groups-field-dialog,
+html[data-theme="dark"] .inline-edit-dialog,
+html[data-theme="dark"] .verb-cell-viewer,
+html[data-theme="dark"] .verb-cell-viewer-body,
+html[data-theme="dark"] .voice-dialog {
+    background: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] .word-groups-dialog::backdrop,
+html[data-theme="dark"] .word-groups-field-dialog::backdrop,
+html[data-theme="dark"] .inline-edit-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.72) !important;
+}
+
+html[data-theme="dark"] .word-groups-members,
+html[data-theme="dark"] .word-groups-body-table,
+html[data-theme="dark"] .word-groups-body-table table,
+html[data-theme="dark"] .word-groups-main,
+html[data-theme="dark"] .word-groups-footer,
+html[data-theme="dark"] .word-groups-example,
+html[data-theme="dark"] .word-groups-word-row,
+html[data-theme="dark"] .word-group-relationship,
+html[data-theme="dark"] .word-groups-table-example,
+html[data-theme="dark"] .word-groups-field-context,
+html[data-theme="dark"] .word-groups-field-dialog,
+html[data-theme="dark"] .inline-edit-shell,
+html[data-theme="dark"] .inline-edit-footer,
+html[data-theme="dark"] .inline-edit-input {
+    background: var(--pl-surface-soft) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] .word-edit-button,
+html[data-theme="dark"] .word-groups-view-button,
+html[data-theme="dark"] .word-groups-close,
+html[data-theme="dark"] .word-groups-member,
+html[data-theme="dark"] .word-groups-add-member,
+html[data-theme="dark"] .word-groups-auto-button,
+html[data-theme="dark"] .word-groups-candidate,
+html[data-theme="dark"] .word-groups-search,
+html[data-theme="dark"] .word-groups-input,
+html[data-theme="dark"] .word-groups-select,
+html[data-theme="dark"] .word-groups-textarea,
+html[data-theme="dark"] .word-groups-title-input,
+html[data-theme="dark"] .word-groups-field-close,
+html[data-theme="dark"] .word-groups-table-audio,
+html[data-theme="dark"] .word-groups-inline-editor-close,
+html[data-theme="dark"] .word-groups-field-badge,
+html[data-theme="dark"] .button.danger {
+    background: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line-strong) !important;
+}
+
+html[data-theme="dark"] .word-groups-view-button.active,
+html[data-theme="dark"] .word-groups-member.active,
+html[data-theme="dark"] .word-groups-add-member.active {
+    background: var(--pl-primary) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+html[data-theme="dark"] .word-groups-table thead th,
+html[data-theme="dark"] .word-groups-table-wrap::-webkit-scrollbar-thumb {
+    background: var(--pl-surface-soft) !important;
+    color: var(--pl-ink) !important;
+}
+
+/* Shadowing. */
+html[data-theme="dark"] .shadowing-score-panel,
+html[data-theme="dark"] .shadowing-score-panel.warn,
+html[data-theme="dark"] .shadowing-score-panel.bad,
+html[data-theme="dark"] .shadowing-config-button,
+html[data-theme="dark"] .shadowing-word,
+html[data-theme="dark"] .shadowing-library-sort select,
+html[data-theme="dark"] .shadowing-library-card,
+html[data-theme="dark"] .shadowing-dialog-close,
+html[data-theme="dark"] .shadowing-dialog-field select,
+html[data-theme="dark"] .shadowing-dialog-field input,
+html[data-theme="dark"] .shadowing-saved-item,
+html[data-theme="dark"] .shadowing-saved-delete,
+html[data-theme="dark"] .shadowing-practice-field select,
+html[data-theme="dark"] .shadowing-save-destination select,
+html[data-theme="dark"] .shadowing-timing-controls,
+html[data-theme="dark"] .icon-button-inline,
+html[data-theme="dark"] .shadowing-word-definition,
+html[data-theme="dark"] .shadowing-vocabulary-panel,
+html[data-theme="dark"] .sh-guide-contour,
+html[data-theme="dark"] .shadowing-guide-sample,
+html[data-theme="dark"] .shadowing-missed-word,
+html[data-theme="dark"] .voice-dialog,
+html[data-theme="dark"] .voice-dialog-grid select {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .shadowing-score-panel.warn,
+html[data-theme="dark"] .shadowing-missed-word,
+html[data-theme="dark"] .shadowing-near,
+html[data-theme="dark"] .shadowing-guide-sample[data-key="pause"] {
+    background: rgba(251, 191, 36, 0.12) !important;
+    border-color: rgba(251, 191, 36, 0.35) !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="dark"] .shadowing-score-panel.bad,
+html[data-theme="dark"] .shadowing-miss,
+html[data-theme="dark"] .shadowing-record[data-recording="true"] {
+    background: rgba(248, 113, 113, 0.12) !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+    color: #fecaca !important;
+}
+
+html[data-theme="dark"] .shadowing-guide-sample[data-key="normal"],
+html[data-theme="dark"] .shadowing-guide-sample[data-key="contour"],
+html[data-theme="dark"] .sh-guide-contour,
+html[data-theme="dark"] .shadowing-line:hover,
+html[data-theme="dark"] .shadowing-missed-word:hover {
+    background: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] .shadowing-guide-sample[data-key="contour"],
+html[data-theme="dark"] .sh-guide-contour {
+    color: var(--pl-primary-dark) !important;
+}
+
+/* Preguntas / práctica. */
+html[data-theme="dark"] #practice-section .questions-card .button.secondary,
+html[data-theme="dark"] #practice-section .questions-option,
+html[data-theme="dark"] #practice-section .questions-token,
+html[data-theme="dark"] #practice-section .questions-match-row,
+html[data-theme="dark"] #practice-section .questions-feedback,
+html[data-theme="dark"] #practice-section .questions-teaching-block,
+html[data-theme="dark"] #practice-section .questions-teaching-block th,
+html[data-theme="dark"] #practice-section .questions-teaching-block td,
+html[data-theme="dark"] .practice-build-token,
+html[data-theme="dark"] .practice-build-zone,
+html[data-theme="dark"] .practice-build-zone--selected,
+html[data-theme="dark"] .practice-choice-button,
+html[data-theme="dark"] .practice-import-panel,
+html[data-theme="dark"] .practice-answer-row input:disabled {
+    background: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line-strong) !important;
+}
+
+html[data-theme="dark"] .practice-build-zone,
+html[data-theme="dark"] .practice-build-zone--selected,
+html[data-theme="dark"] #practice-section .questions-teaching-block th {
+    background: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] #practice-section .questions-card .button.secondary:hover:not(:disabled),
+html[data-theme="dark"] #practice-section .questions-option:hover:not(:disabled),
+html[data-theme="dark"] .practice-choice-button:hover:not(:disabled) {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+}
+
+/* Sombras: no sombras claras en oscuro. */
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow,
+html[data-theme="dark"] .shadow-md,
+html[data-theme="dark"] .shadow-lg,
+html[data-theme="dark"] .shadow-xl,
+html[data-theme="dark"] .nav-tab.active,
+html[data-theme="dark"] .notion-embed-card,
+html[data-theme="dark"] .word-groups-dialog,
+html[data-theme="dark"] .word-groups-member.active,
+html[data-theme="dark"] .word-groups-add-member,
+html[data-theme="dark"] .word-groups-close,
+html[data-theme="dark"] .word-groups-config-button,
+html[data-theme="dark"] .shadowing-config-button,
+html[data-theme="dark"] .shadowing-word,
+html[data-theme="dark"] .shadowing-score-panel,
+html[data-theme="dark"] .shadowing-library-card {
+    box-shadow: var(--pl-shadow) !important;
+}
