@@ -446,3 +446,474 @@ a:hover {
         scroll-behavior: auto !important;
     }
 }
+
+/* ======================================================================
+ * Modo oscuro profesional: slate profundo + teal. No cambia layout/datos.
+ * ====================================================================== */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --pl-bg: #0b1220;
+    --pl-surface: #111827;
+    --pl-surface-soft: #1e293b;
+    --pl-primary: #14b8a6;
+    --pl-primary-dark: #2dd4bf;
+    --pl-primary-soft: #134e4a;
+    --pl-primary-softer: #042f2e;
+    --pl-on-primary: #031f1c;
+    --pl-ink: #e2e8f0;
+    --pl-muted: #94a3b8;
+    --pl-line: #1f2937;
+    --pl-line-strong: #334155;
+
+    --pl-success: #4ade80;
+    --pl-warning: #fbbf24;
+    --pl-danger: #f87171;
+
+    --pl-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 30px rgba(0, 0, 0, 0.28);
+
+    /* Alias de Mi aprendizaje. */
+    --green: var(--pl-primary);
+    --green-dark: var(--pl-primary-dark);
+    --muted: var(--pl-muted);
+    --line: var(--pl-line);
+    --rust: var(--pl-primary-dark);
+    --surface: var(--pl-surface);
+    --soft: var(--pl-primary-softer);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: var(--pl-bg) !important;
+    color: var(--pl-ink) !important;
+    font-family: var(--pl-font-sans) !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] header.bg-white {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] header .bg-gray-900 {
+    background: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+/* Superficies */
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .sentence-item,
+html[data-theme="dark"] .exercise-card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .mistake-item,
+html[data-theme="dark"] .auth-panel,
+html[data-theme="dark"] .notion-embed-form,
+html[data-theme="dark"] .notion-embed-card,
+html[data-theme="dark"] .practice-category-list,
+html[data-theme="dark"] .collapsible-form > summary,
+html[data-theme="dark"] .collapsible-form > form,
+html[data-theme="dark"] .bg-white {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .category-card:hover,
+html[data-theme="dark"] .sentence-item:hover {
+    border-color: var(--pl-line-strong) !important;
+    background: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-zinc-50,
+html[data-theme="dark"] .bg-neutral-50 {
+    background-color: var(--pl-bg) !important;
+}
+
+html[data-theme="dark"] .bg-gray-100,
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-zinc-100,
+html[data-theme="dark"] .bg-neutral-100 {
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] .bg-gray-200,
+html[data-theme="dark"] .bg-slate-200,
+html[data-theme="dark"] .bg-zinc-200,
+html[data-theme="dark"] .bg-neutral-200 {
+    background-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-yellow-50,
+html[data-theme="dark"] .bg-orange-50,
+html[data-theme="dark"] .bg-blue-50,
+html[data-theme="dark"] .bg-sky-50,
+html[data-theme="dark"] .bg-indigo-50,
+html[data-theme="dark"] .bg-purple-50,
+html[data-theme="dark"] .bg-green-50,
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-red-50,
+html[data-theme="dark"] .bg-rose-50 {
+    background-color: var(--pl-primary-softer) !important;
+}
+
+html[data-theme="dark"] .bg-amber-100,
+html[data-theme="dark"] .bg-yellow-100,
+html[data-theme="dark"] .bg-orange-100,
+html[data-theme="dark"] .bg-blue-100,
+html[data-theme="dark"] .bg-sky-100,
+html[data-theme="dark"] .bg-indigo-100,
+html[data-theme="dark"] .bg-purple-100,
+html[data-theme="dark"] .bg-green-100,
+html[data-theme="dark"] .bg-emerald-100,
+html[data-theme="dark"] .bg-red-100,
+html[data-theme="dark"] .bg-rose-100,
+html[data-theme="dark"] .bg-purple-50\/50 {
+    background-color: var(--pl-primary-soft) !important;
+}
+
+/* Botones */
+html[data-theme="dark"] .bg-amber-500,
+html[data-theme="dark"] .bg-amber-600,
+html[data-theme="dark"] .bg-yellow-500,
+html[data-theme="dark"] .bg-yellow-600,
+html[data-theme="dark"] .bg-orange-500,
+html[data-theme="dark"] .bg-orange-600,
+html[data-theme="dark"] .bg-blue-500,
+html[data-theme="dark"] .bg-blue-600,
+html[data-theme="dark"] .bg-indigo-500,
+html[data-theme="dark"] .bg-indigo-600,
+html[data-theme="dark"] .bg-sky-500,
+html[data-theme="dark"] .bg-sky-600,
+html[data-theme="dark"] .bg-purple-500,
+html[data-theme="dark"] .bg-purple-600,
+html[data-theme="dark"] .bg-green-500,
+html[data-theme="dark"] .bg-green-600,
+html[data-theme="dark"] .bg-emerald-500,
+html[data-theme="dark"] .bg-emerald-600,
+html[data-theme="dark"] .bg-gray-900,
+html[data-theme="dark"] .bg-slate-900,
+html[data-theme="dark"] .button.primary {
+    background-color: var(--pl-primary) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+html[data-theme="dark"] .button.primary:hover,
+html[data-theme="dark"] .bg-amber-500:hover,
+html[data-theme="dark"] .bg-amber-600:hover,
+html[data-theme="dark"] .bg-yellow-500:hover,
+html[data-theme="dark"] .bg-blue-500:hover,
+html[data-theme="dark"] .bg-indigo-500:hover,
+html[data-theme="dark"] .bg-purple-500:hover,
+html[data-theme="dark"] .bg-green-500:hover,
+html[data-theme="dark"] .bg-emerald-500:hover,
+html[data-theme="dark"] .bg-sky-500:hover {
+    background-color: var(--pl-primary-dark) !important;
+    border-color: var(--pl-primary-dark) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+html[data-theme="dark"] .button.secondary {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .button.secondary:hover {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] .bg-red-500,
+html[data-theme="dark"] .bg-red-600,
+html[data-theme="dark"] .bg-rose-500,
+html[data-theme="dark"] .bg-rose-600 {
+    background-color: var(--pl-danger) !important;
+    border-color: var(--pl-danger) !important;
+    color: #450a0a !important;
+}
+
+/* Bordes */
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300,
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300,
+html[data-theme="dark"] .border-amber-100,
+html[data-theme="dark"] .border-amber-200,
+html[data-theme="dark"] .border-amber-300,
+html[data-theme="dark"] .border-yellow-100,
+html[data-theme="dark"] .border-yellow-200,
+html[data-theme="dark"] .border-blue-100,
+html[data-theme="dark"] .border-blue-200,
+html[data-theme="dark"] .border-indigo-100,
+html[data-theme="dark"] .border-indigo-200,
+html[data-theme="dark"] .border-purple-100,
+html[data-theme="dark"] .border-purple-200,
+html[data-theme="dark"] .border-green-100,
+html[data-theme="dark"] .border-green-200,
+html[data-theme="dark"] .border-emerald-100,
+html[data-theme="dark"] .border-emerald-200,
+html[data-theme="dark"] .border-red-100,
+html[data-theme="dark"] .border-red-200,
+html[data-theme="dark"] .border-rose-100,
+html[data-theme="dark"] .border-rose-200 {
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] .border-amber-500,
+html[data-theme="dark"] .border-yellow-500,
+html[data-theme="dark"] .border-blue-500,
+html[data-theme="dark"] .border-indigo-500,
+html[data-theme="dark"] .border-purple-500,
+html[data-theme="dark"] .border-green-500,
+html[data-theme="dark"] .border-emerald-500,
+html[data-theme="dark"] .border-gray-900,
+html[data-theme="dark"] .border-slate-900 {
+    border-color: var(--pl-primary) !important;
+}
+
+/* Texto */
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-zinc-900,
+html[data-theme="dark"] .text-neutral-900,
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-zinc-800,
+html[data-theme="dark"] .text-neutral-800,
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-zinc-700,
+html[data-theme="dark"] .text-neutral-700,
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-zinc-600,
+html[data-theme="dark"] .text-neutral-600 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-zinc-500,
+html[data-theme="dark"] .text-neutral-500,
+html[data-theme="dark"] .text-gray-400,
+html[data-theme="dark"] .text-slate-400,
+html[data-theme="dark"] .text-zinc-400,
+html[data-theme="dark"] .text-neutral-400,
+html[data-theme="dark"] .text-muted {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] .text-amber-800,
+html[data-theme="dark"] .text-amber-700,
+html[data-theme="dark"] .text-yellow-800,
+html[data-theme="dark"] .text-yellow-700,
+html[data-theme="dark"] .text-orange-800,
+html[data-theme="dark"] .text-orange-700,
+html[data-theme="dark"] .text-blue-800,
+html[data-theme="dark"] .text-blue-700,
+html[data-theme="dark"] .text-indigo-800,
+html[data-theme="dark"] .text-indigo-700,
+html[data-theme="dark"] .text-sky-800,
+html[data-theme="dark"] .text-sky-700,
+html[data-theme="dark"] .text-purple-800,
+html[data-theme="dark"] .text-purple-700,
+html[data-theme="dark"] .text-green-800,
+html[data-theme="dark"] .text-green-700,
+html[data-theme="dark"] .text-emerald-800,
+html[data-theme="dark"] .text-emerald-700,
+html[data-theme="dark"] .text-rose-800,
+html[data-theme="dark"] .text-rose-700 {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-rose-700,
+html[data-theme="dark"] .text-rose-600 {
+    color: var(--pl-danger) !important;
+}
+
+html[data-theme="dark"] .text-white {
+    color: var(--pl-on-primary) !important;
+}
+
+/* Formularios */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    border-color: var(--pl-primary) !important;
+    box-shadow: 0 0 0 3px var(--pl-primary-soft) !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: var(--pl-muted) !important;
+    opacity: 1;
+}
+
+html[data-theme="dark"] label,
+html[data-theme="dark"] legend,
+html[data-theme="dark"] fieldset {
+    color: var(--pl-ink);
+}
+
+/* Enlaces y favoritos */
+html[data-theme="dark"] a {
+    color: var(--pl-primary-dark);
+}
+
+html[data-theme="dark"] a:hover {
+    color: var(--pl-primary);
+}
+
+html[data-theme="dark"] .is-favorite,
+html[data-theme="dark"] .favorite-toggle.is-favorite,
+html[data-theme="dark"] .tab.active,
+html[data-theme="dark"] .nav-tab.active {
+    color: var(--pl-primary-dark) !important;
+}
+
+/* Botón de voz */
+html[data-theme="dark"] #voice-settings-button {
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #voice-settings-button:hover {
+    background: var(--pl-primary-soft) !important;
+}
+
+/* Mi aprendizaje */
+html[data-theme="dark"] #mysentences-section {
+    background: var(--pl-bg) !important;
+    color: var(--pl-ink) !important;
+    font-family: var(--pl-font-sans) !important;
+    --green: var(--pl-primary);
+    --green-dark: var(--pl-primary-dark);
+    --muted: var(--pl-muted);
+    --line: var(--pl-line);
+    --rust: var(--pl-primary-dark);
+    --surface: var(--pl-surface);
+    --soft: var(--pl-primary-softer);
+}
+
+html[data-theme="dark"] #mysentences-section h1,
+html[data-theme="dark"] #mysentences-section h2,
+html[data-theme="dark"] #mysentences-section h3 {
+    color: var(--pl-ink) !important;
+}
+
+/* Tablas: columna de palabra y bordes en oscuro. */
+html[data-theme="dark"] #search-results table th.adjective-word-col,
+html[data-theme="dark"] #category-view table th.adjective-word-col,
+html[data-theme="dark"] #verbs-section table th,
+html[data-theme="dark"] #verbs-table-view table th,
+html[data-theme="dark"] #verbs-search-results table th {
+    background: var(--pl-surface-soft) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] #search-results table td.adjective-word-col,
+html[data-theme="dark"] #category-view table td.adjective-word-col,
+html[data-theme="dark"] #search-results table td.adjective-word-col .word-group-trigger,
+html[data-theme="dark"] #category-view table td.adjective-word-col .word-group-trigger {
+    background: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] #search-results table tbody tr:nth-child(even) td.adjective-word-col,
+html[data-theme="dark"] #category-view table tbody tr:nth-child(even) td.adjective-word-col {
+    background: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] #search-results table tbody tr:hover td.adjective-word-col,
+html[data-theme="dark"] #category-view table tbody tr:hover td.adjective-word-col {
+    background: var(--pl-primary-softer) !important;
+}
+
+html[data-theme="dark"] #verbs-section table,
+html[data-theme="dark"] #verbs-table-view table,
+html[data-theme="dark"] #verbs-search-results table {
+    background: var(--pl-surface) !important;
+    color: var(--pl-ink) !important;
+}
+
+/* Sombras Tailwind unificadas */
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow,
+html[data-theme="dark"] .shadow-md,
+html[data-theme="dark"] .shadow-lg,
+html[data-theme="dark"] .shadow-xl {
+    box-shadow: var(--pl-shadow) !important;
+}
+
+/* Botón de tema */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--pl-line);
+    border-radius: 0.5rem;
+    background: var(--pl-surface);
+    color: var(--pl-ink);
+    font: 500 0.75rem var(--pl-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--pl-surface-soft);
+    border-color: var(--pl-primary);
+    color: var(--pl-primary-dark);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--pl-primary-soft);
+    outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: var(--pl-surface);
+    border-color: var(--pl-line-strong);
+    color: var(--pl-ink);
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: var(--pl-surface-soft);
+    border-color: var(--pl-primary);
+    color: var(--pl-primary-dark);
+}
+
+html[data-theme="dark"] .theme-toggle:focus-visible {
+    outline-color: var(--pl-primary-soft);
+}
