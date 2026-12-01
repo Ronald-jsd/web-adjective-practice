@@ -14,15 +14,6 @@ const ITEM_FIELD_INDEX = {
     example_es: 4
 }
 
-function getStatusBadge(status) {
-    switch (status) {
-        case 1: return '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-200 text-yellow-800">📚 Por aprender</span>'
-        case 2: return '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-200 text-green-800">✅ Aprendido</span>'
-        case 3: return '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-200 text-blue-800">⚠️ Poco importante</span>'
-        default: return ''
-    }
-}
-
 function updateItemInSnapshot(snapshot, idKey, field, value) {
     const index = ITEM_FIELD_INDEX[field]
     if (index === undefined) return
@@ -230,121 +221,6 @@ async function editCell(field, currentValue, item) {
     }
 }
 
-async function updateWordStatus(itemId, status) {
-    if (!requireSession('guardar tu progreso')) {
-        return false;
-    }
-
-    if (!itemId || itemId === null || itemId === undefined || itemId === '') {
-        console.error('❌ Error: itemId inválido:', itemId);
-        showToast('Error: No se puede guardar estado sin ID', 'error');
-        return false;
-    }
-
-    const itemIdStr = itemId.toString();
-
-    if (itemIdStr.startsWith('temp_')) {
-        console.warn('⚠️ No se guarda estado para ID temporal:', itemId);
-        showToast('Este elemento no se puede guardar en la base de datos', 'warning');
-        return false;
-    }
-
-    if (itemIdStr.startsWith('custom_')) {
-        const customId = parseInt(itemIdStr.replace('custom_', ''));
-        if (isNaN(customId)) {
-            console.error('❌ Error: customId inválido:', itemId);
-            showToast('Error: ID personalizado inválido', 'error');
-            return false;
-        }
-        return await saveStatus(customId, status, itemIdStr);
-    }
-
-    const itemIdNumber = parseInt(itemId);
-    if (isNaN(itemIdNumber) || itemIdNumber <= 0) {
-        console.error('❌ Error: itemId no es un número válido:', itemId);
-        showToast('Error: ID de elemento inválido', 'error');
-        return false;
-    }
-
-    return await saveStatus(itemIdNumber, status, itemIdStr);
-}
-
-async function saveStatus(itemIdNumber, status, originalItemId) {
-    const currentStatus = store.wordStatusMap.get(originalItemId) || 0;
-    let newStatus = currentStatus === status ? 0 : status;
-
-    if (newStatus !== 0 && ![1, 2, 3].includes(newStatus)) {
-        console.error('❌ Error: status inválido:', newStatus);
-        return false;
-    }
-
-    const userId = store.currentUser.id;
-    const now = new Date().toISOString();
-    const payload = {
-        user_id: userId,
-        item_id: itemIdNumber,
-        status: newStatus,
-        updated_at: now
-    };
-    const cacheId = `${userId}|${itemIdNumber}`;
-
-    await cacheRow(TABLES.wordStatus, cacheId, { ...payload, cache_id: cacheId });
-    const queued = await queueChange({
-        table: TABLES.wordStatus,
-        action: 'upsert',
-        payload,
-        conflict: 'user_id,item_id',
-        localId: cacheId,
-        description: 'Estado de palabra'
-    });
-
-    if (!queued) {
-        showToast('No se pudo guardar el estado en este dispositivo.', 'error');
-        return false;
-    }
-
-    if (newStatus === 0) {
-        store.wordStatusMap.delete(originalItemId);
-    } else {
-        store.wordStatusMap.set(originalItemId, newStatus);
-    }
-
-    const targetRow = document.querySelector(`tr[data-item-id="${originalItemId}"]`);
-    if (targetRow) {
-        const badgeContainer = targetRow.querySelector('.flex.items-center.gap-2.flex-wrap');
-        if (badgeContainer) {
-            const oldBadge = badgeContainer.querySelector('.inline-flex.items-center.px-2.py-0\\.5');
-            if (oldBadge) oldBadge.remove();
-            if (newStatus !== 0) {
-                const statusBadge = getStatusBadge(newStatus);
-                const wordSpan = badgeContainer.querySelector('.audio-clickable');
-                if (wordSpan) wordSpan.insertAdjacentHTML('afterend', statusBadge);
-            }
-        }
-
-        const btnContainer = targetRow.querySelector('.flex.gap-1');
-        if (btnContainer) {
-            const btns = btnContainer.querySelectorAll('button');
-            btns.forEach((btn, idx) => {
-                const btnStatus = idx === 0 ? 1 : idx === 1 ? 2 : 3;
-                if (newStatus === btnStatus) {
-                    if (btnStatus === 1) btn.className = 'px-2 py-1 text-xs rounded bg-yellow-500 text-white';
-                    else if (btnStatus === 2) btn.className = 'px-2 py-1 text-xs rounded bg-green-500 text-white';
-                    else btn.className = 'px-2 py-1 text-xs rounded bg-blue-500 text-white';
-                } else {
-                    btn.className = 'px-2 py-1 text-xs rounded bg-gray-200 hover:bg-yellow-200';
-                }
-            });
-        }
-    }
-
-    const statusText = newStatus === 0 ? 'eliminado' :
-                      newStatus === 1 ? '📚 Por aprender' :
-                      newStatus === 2 ? '✅ Aprendido' : '⚠️ Poco importante';
-    showToast(`Estado ${statusText}`, newStatus === 0 ? 'info' : 'success');
-    return true;
-}
-
 async function deleteAdjectiveRow(item) {
     if (store.isEditing) return
     if (!requireSession('eliminar este término')) return
@@ -400,11 +276,10 @@ async function deleteAdjectiveRow(item) {
     }
 }
 
-export { editCell, deleteAdjectiveRow, getStatusBadge, updateWordStatus, openInlineEditor, refreshCategoryViewFromLocalCopy }
+export { editCell, deleteAdjectiveRow, openInlineEditor, refreshCategoryViewFromLocalCopy }
 
 window.editCell = editCell
 window.deleteAdjectiveRow = deleteAdjectiveRow
-window.updateWordStatus = updateWordStatus
 window.refreshCategoryViewFromLocalCopy = refreshCategoryViewFromLocalCopy
 window.editWordInline = function (encoded) {
     try {

@@ -2,7 +2,7 @@ import { store } from './config.js'
 import { makeClickableText } from './audio.js'
 import { renderGroupWordButton } from './word-groups/modal.js'
 import { renderCategories } from './data.js'
-import { editCell, getStatusBadge } from './editing.js'
+import { editCell } from './editing.js'
 import { getFavoriteKey } from './favorites.js'
 import { matchesSearchTerms, renderExampleLines, splitCatalogExamples } from './search-utils.js'
 import { isSignedIn } from './auth-required.js'
@@ -183,14 +183,6 @@ export function setSearchMode(mode) {
     }
 }
 
-function searchStatusPriority(item) {
-    const status = store.wordStatusMap.get(String(item?.id ?? '')) || 0
-    if (status === 2) return 0
-    if (status === 1) return 1
-    if (status === 3) return 2
-    return 3
-}
-
 /* Los resultados ya vienen filtrados por «★ Solo importantes» cuando ese
  * filtro está activo; este orden se aplica sobre lo que queda visible. */
 function sortedSearchResults() {
@@ -204,10 +196,6 @@ function sortedSearchResults() {
         'category-asc': combineComparators(
             textAsc(item => item.category),
             textAsc(item => item.subcategory),
-            textAsc(item => item.word)
-        ),
-        'status': combineComparators(
-            (left, right) => searchStatusPriority(left) - searchStatusPriority(right),
             textAsc(item => item.word)
         ),
         'favorites-first': favoriteFirst(isFavorite, textAsc(item => item.word)),
@@ -301,8 +289,6 @@ function renderSearchResults() {
                 const exampleWithAudio = renderExampleLines(r.example_en, r.example_es, 'en', makeClickableText)
                 const exampleEsWithAudio = renderExampleLines(r.example_en, r.example_es, 'es', makeClickableText)
 
-                const status = store.wordStatusMap.get(r.id.toString()) || 0
-                const statusBadge = getStatusBadge(status)
                 const favorite = store.favoriteSet.has(getFavoriteKey('adjective', r.id))
 
                 const itemObjStr = JSON.stringify(itemObj).replace(/"/g, '&quot;')
@@ -328,7 +314,7 @@ function renderSearchResults() {
                         <td class="py-2.5 px-3 text-sm">${r.subcategory || ''}</td>
                         <td class="py-2.5 px-3 font-bold adjective-word-col" ondblclick="window.editCell('word', '${escapedWord}', ${itemObjStr})">
                             <div class="flex items-center gap-2 flex-wrap">
-                                ${wordWithAudio} ${statusBadge}
+                                ${wordWithAudio}
                                 ${!r.isCustom ? '<span class="text-xs px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded whitespace-nowrap">📚 DB</span>' : '<span class="text-xs px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded whitespace-nowrap">✏️</span>'}
                             </div>
                         </td>

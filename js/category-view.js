@@ -1,6 +1,6 @@
 import { store } from "./config.js";
 import { showToast } from "./cache.js";
-import { editCell, getStatusBadge } from "./editing.js";
+import { editCell } from "./editing.js";
 import { loadUserCustomItems } from "./auth.js";
 import { initDragAndDrop } from "./drag-drop.js";
 import { makeClickableText } from "./audio.js";
@@ -13,29 +13,11 @@ import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, t
 const SUBCAT_PAGE_SIZE_OPTIONS = [10, 15, 25, 50, 100];
 const SUBCAT_DEFAULT_PAGE_SIZE = 15;
 
-function statusPriority(item) {
-    const itemId = item?.[5] || item?.[6];
-    if (!itemId) return 3;
-    const status = store.wordStatusMap.get(itemId.toString()) || 0;
-    if (status === 2) return 0;
-    if (status === 1) return 1;
-    if (status === 3) return 2;
-    return 3;
-}
-
-/* Orden de aprendizaje: primero lo que hay que reforzar. El segundo criterio
- * conserva el orden manual (sort_order) dentro de cada estado. */
+/* Conserva el orden manual (sort_order). */
 function compareItemsByLearning(a, b) {
-    const priorityA = statusPriority(a);
-    const priorityB = statusPriority(b);
-    if (priorityA !== priorityB) return priorityA - priorityB;
     const orderA = a[7] || 0;
     const orderB = b[7] || 0;
     return orderA === orderB ? 0 : orderA - orderB;
-}
-
-function sortItemsByStatus(items) {
-    return [...items].sort(compareItemsByLearning);
 }
 
 const isFavoriteItem = item => store.favoriteSet.has(getFavoriteKey("adjective", item[5] || item[6]));
@@ -252,8 +234,6 @@ function openCategoryView(data) {
                 }
                 
                 const customId = isCustom ? item[6] : null;
-                const status = store.wordStatusMap.get(itemId.toString()) || 0;
-                const statusBadge = getStatusBadge(status);
                 const favorite = store.favoriteSet.has(getFavoriteKey("adjective", itemId));
 
                 const itemObj = {
@@ -324,7 +304,7 @@ function openCategoryView(data) {
                         ${dragHandleHtml}
                         <td class="py-3 px-4 border-b adjective-word-col" ondblclick="window.editCell('word', '${escapedWord}', ${itemObjStr})">
                             <div class="flex items-center gap-2 flex-wrap">
-                                ${wordEn} ${statusBadge}
+                                ${wordEn}
                                 ${!isCustom ? '<span class="text-xs px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded whitespace-nowrap">📚 DB</span>' : '<span class="text-xs px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded whitespace-nowrap">✏️</span>'}
                                 ${isTemporalId ? '<span class="text-xs px-1.5 py-0.5 bg-red-100 text-red-700 rounded whitespace-nowrap">⚠️ Sin ID</span>' : ''}
                             </div>
@@ -370,7 +350,7 @@ function openCategoryView(data) {
                         <label class="text-xs text-gray-600 flex items-center gap-2">
                             <span>Ordenar</span>
                             <select id="category-items-sort" class="border rounded-md px-2 py-1.5 bg-white text-sm">
-                                <option value="learning">Prioridad de aprendizaje</option>
+                                <option value="learning">Orden manual</option>
                                 <option value="recent">Más recientes</option>
                                 <option value="guide">Orden de la guía</option>
                                 <option value="word-asc">Inglés A–Z</option>
