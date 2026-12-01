@@ -1,0 +1,448 @@
+/*
+ * Paleta única y profesional para toda PowerLearn.
+ * Sistema sobre la capa de utilidades de Tailwind: no toca datos ni lógica.
+ * Neutros de slate + acento teal + semánticos sutiles para estados.
+ */
+:root {
+    color-scheme: light;
+
+    --pl-bg: #f8fafc;
+    --pl-surface: #ffffff;
+    --pl-surface-soft: #f1f5f9;
+    --pl-primary: #0f766e;
+    --pl-primary-dark: #115e59;
+    --pl-primary-soft: #ccfbf1;
+    --pl-primary-softer: #f0fdfa;
+    --pl-on-primary: #ffffff;
+    --pl-ink: #0f172a;
+    --pl-muted: #64748b;
+    --pl-line: #e2e8f0;
+    --pl-line-strong: #cbd5e1;
+
+    /* Semánticos reservados; no se usan como color de marca. */
+    --pl-success: #15803d;
+    --pl-warning: #b45309;
+    --pl-danger: #b91c1c;
+
+    --pl-radius: 0.75rem;
+    --pl-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+    --pl-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --pl-font-serif: Merriweather, Georgia, serif;
+
+    /* Alias usados por la sección Mi aprendizaje. */
+    --green: var(--pl-primary);
+    --green-dark: var(--pl-primary-dark);
+    --muted: var(--pl-muted);
+    --line: var(--pl-line);
+    --rust: var(--pl-primary);
+    --surface: var(--pl-surface);
+    --soft: var(--pl-primary-softer);
+}
+
+html,
+body {
+    background: var(--pl-bg) !important;
+    color: var(--pl-ink) !important;
+    font-family: var(--pl-font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.min-h-screen {
+    min-height: 100vh;
+}
+
+/* Encabezado global */
+header,
+header.bg-white {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+    box-shadow: var(--pl-shadow) !important;
+}
+
+header .bg-gray-900 {
+    background: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+/* Tipografía coherente */
+.font-serif-oxford,
+.font-serif {
+    font-family: var(--pl-font-serif) !important;
+}
+
+/* Navegación */
+.nav-tabs,
+.tabs {
+    border-color: var(--pl-line) !important;
+}
+
+.nav-tab,
+.tab {
+    color: var(--pl-muted) !important;
+}
+
+.nav-tab.active,
+.tab.active {
+    color: var(--pl-primary) !important;
+    border-color: var(--pl-primary) !important;
+}
+
+.nav-tab:hover,
+.tab:hover {
+    color: var(--pl-primary) !important;
+}
+
+/* Tarjetas, paneles y superficies */
+.panel,
+.category-card,
+.sentence-item,
+.exercise-card,
+.stat,
+.mistake-item,
+.auth-panel,
+.notion-embed-form,
+.notion-embed-card,
+.practice-category-list,
+.collapsible-form > summary,
+.collapsible-form > form {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    border-radius: var(--pl-radius) !important;
+    box-shadow: var(--pl-shadow) !important;
+}
+
+.category-card:hover,
+.sentence-item:hover {
+    border-color: var(--pl-line-strong) !important;
+}
+
+/* Utilidades Tailwind: unificar superficies */
+.bg-white {
+    background-color: var(--pl-surface) !important;
+}
+
+.bg-gray-50,
+.bg-slate-50,
+.bg-zinc-50,
+.bg-neutral-50 {
+    background-color: var(--pl-bg) !important;
+}
+
+.bg-gray-100,
+.bg-slate-100,
+.bg-zinc-100,
+.bg-neutral-100 {
+    background-color: var(--pl-surface-soft) !important;
+}
+
+.bg-gray-200,
+.bg-slate-200,
+.bg-zinc-200,
+.bg-neutral-200 {
+    background-color: var(--pl-line) !important;
+}
+
+.bg-amber-50,
+.bg-yellow-50,
+.bg-orange-50,
+.bg-blue-50,
+.bg-sky-50,
+.bg-indigo-50,
+.bg-purple-50,
+.bg-green-50,
+.bg-emerald-50,
+.bg-red-50,
+.bg-rose-50 {
+    background-color: var(--pl-primary-softer) !important;
+}
+
+.bg-amber-100,
+.bg-yellow-100,
+.bg-orange-100,
+.bg-blue-100,
+.bg-sky-100,
+.bg-indigo-100,
+.bg-purple-100,
+.bg-green-100,
+.bg-emerald-100,
+.bg-red-100,
+.bg-rose-100,
+.bg-purple-50\/50 {
+    background-color: var(--pl-primary-soft) !important;
+}
+
+/* Botones de acción: un solo color de marca */
+.bg-amber-500,
+.bg-amber-600,
+.bg-yellow-500,
+.bg-yellow-600,
+.bg-orange-500,
+.bg-orange-600,
+.bg-blue-500,
+.bg-blue-600,
+.bg-indigo-500,
+.bg-indigo-600,
+.bg-sky-500,
+.bg-sky-600,
+.bg-purple-500,
+.bg-purple-600,
+.bg-green-500,
+.bg-green-600,
+.bg-emerald-500,
+.bg-emerald-600,
+.bg-gray-900,
+.bg-slate-900,
+.button.primary {
+    background-color: var(--pl-primary) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+.button.primary:hover,
+.bg-amber-500:hover,
+.bg-amber-600:hover,
+.bg-yellow-500:hover,
+.bg-blue-500:hover,
+.bg-indigo-500:hover,
+.bg-purple-500:hover,
+.bg-green-500:hover,
+.bg-emerald-500:hover,
+.bg-sky-500:hover {
+    background-color: var(--pl-primary-dark) !important;
+    border-color: var(--pl-primary-dark) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+.button.secondary {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+.button.secondary:hover {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+/* Semántico: solo peligro/error conserva rojo. */
+.bg-red-500,
+.bg-red-600,
+.bg-rose-500,
+.bg-rose-600 {
+    background-color: var(--pl-danger) !important;
+    border-color: var(--pl-danger) !important;
+    color: var(--pl-on-primary) !important;
+}
+
+/* Bordes */
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-slate-100,
+.border-slate-200,
+.border-slate-300,
+.border-amber-100,
+.border-amber-200,
+.border-amber-300,
+.border-yellow-100,
+.border-yellow-200,
+.border-blue-100,
+.border-blue-200,
+.border-indigo-100,
+.border-indigo-200,
+.border-purple-100,
+.border-purple-200,
+.border-green-100,
+.border-green-200,
+.border-emerald-100,
+.border-emerald-200,
+.border-red-100,
+.border-red-200,
+.border-rose-100,
+.border-rose-200 {
+    border-color: var(--pl-line) !important;
+}
+
+.border-amber-500,
+.border-yellow-500,
+.border-blue-500,
+.border-indigo-500,
+.border-purple-500,
+.border-green-500,
+.border-emerald-500,
+.border-gray-900,
+.border-slate-900 {
+    border-color: var(--pl-primary) !important;
+}
+
+/* Texto */
+.text-gray-900,
+.text-slate-900,
+.text-zinc-900,
+.text-neutral-900,
+.text-gray-800,
+.text-slate-800,
+.text-zinc-800,
+.text-neutral-800 {
+    color: var(--pl-ink) !important;
+}
+
+.text-gray-700,
+.text-slate-700,
+.text-zinc-700,
+.text-neutral-700,
+.text-gray-600,
+.text-slate-600,
+.text-zinc-600,
+.text-neutral-600 {
+    color: var(--pl-ink) !important;
+}
+
+.text-gray-500,
+.text-slate-500,
+.text-zinc-500,
+.text-neutral-500,
+.text-gray-400,
+.text-slate-400,
+.text-zinc-400,
+.text-neutral-400,
+.text-muted {
+    color: var(--pl-muted) !important;
+}
+
+.text-amber-800,
+.text-amber-700,
+.text-yellow-800,
+.text-yellow-700,
+.text-orange-800,
+.text-orange-700,
+.text-blue-800,
+.text-blue-700,
+.text-indigo-800,
+.text-indigo-700,
+.text-sky-800,
+.text-sky-700,
+.text-purple-800,
+.text-purple-700,
+.text-green-800,
+.text-green-700,
+.text-emerald-800,
+.text-emerald-700,
+.text-rose-800,
+.text-rose-700 {
+    color: var(--pl-primary-dark) !important;
+}
+
+.text-red-700,
+.text-red-600,
+.text-rose-700,
+.text-rose-600 {
+    color: var(--pl-danger) !important;
+}
+
+.text-white {
+    color: var(--pl-on-primary) !important;
+}
+
+/* Inputs y controles */
+input,
+textarea,
+select {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+    border-radius: 0.5rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--pl-primary) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px var(--pl-primary-soft) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--pl-muted) !important;
+    opacity: 1;
+}
+
+label,
+legend,
+fieldset {
+    color: var(--pl-ink);
+}
+
+/* Enlaces */
+a {
+    color: var(--pl-primary-dark);
+}
+
+a:hover {
+    color: var(--pl-primary);
+}
+
+/* Favoritos y acentos pequeños usan la misma marca. */
+.is-favorite,
+.favorite-toggle.is-favorite,
+.tab.active,
+.nav-tab.active {
+    color: var(--pl-primary) !important;
+}
+
+/* Botón de voz */
+#voice-settings-button {
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+#voice-settings-button:hover {
+    background: var(--pl-primary-soft) !important;
+}
+
+/* Mi aprendizaje: alias locales sobre paleta global */
+#mysentences-section {
+    background: var(--pl-bg) !important;
+    color: var(--pl-ink) !important;
+    font-family: var(--pl-font-sans) !important;
+    --green: var(--pl-primary);
+    --green-dark: var(--pl-primary-dark);
+    --muted: var(--pl-muted);
+    --line: var(--pl-line);
+    --rust: var(--pl-primary);
+    --surface: var(--pl-surface);
+    --soft: var(--pl-primary-softer);
+}
+
+#mysentences-section h1,
+#mysentences-section h2,
+#mysentences-section h3 {
+    font-family: var(--pl-font-serif) !important;
+    color: var(--pl-ink) !important;
+}
+
+/* Sombras Tailwind unificadas */
+.shadow-sm,
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl {
+    box-shadow: var(--pl-shadow) !important;
+}
+
+/* Respeta reducción de movimiento sin cambiar layout. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
