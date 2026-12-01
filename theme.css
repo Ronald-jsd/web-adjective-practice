@@ -1274,3 +1274,313 @@ html[data-theme="dark"] .shadowing-score-panel,
 html[data-theme="dark"] .shadowing-library-card {
     box-shadow: var(--pl-shadow) !important;
 }
+
+/* ======================================================================
+ * Práctica + Consultar IA + Mi aprendizaje en oscuro: sin claros ni
+ * inset-white, y texto siempre contrastado. (CSS only; no cambia datos.)
+ * ====================================================================== */
+
+/* Práctica */
+html[data-theme="dark"] #practice-section .practice-controls,
+html[data-theme="dark"] #practice-section .practice-prompt,
+html[data-theme="dark"] #practice-section .practice-card,
+html[data-theme="dark"] #practice-section .practice-exercise,
+html[data-theme="dark"] #practice-section .practice-category-sort,
+html[data-theme="dark"] #practice-section .practice-import-panel,
+html[data-theme="dark"] #practice-section .practice-import-panel textarea,
+html[data-theme="dark"] #practice-section .practice-choice-button,
+html[data-theme="dark"] #practice-section .practice-build-token,
+html[data-theme="dark"] #practice-section .practice-build-zone,
+html[data-theme="dark"] #practice-section .practice-answer-row input:disabled,
+html[data-theme="dark"] #practice-section .practice-audio-course-speed select,
+html[data-theme="dark"] #practice-section .practice-audio-course-rate select,
+html[data-theme="dark"] #practice-section .practice-audio-course-speed-icon,
+html[data-theme="dark"] .shadowing-config-state,
+html[data-theme="dark"] .shadowing-library-thumb,
+html[data-theme="dark"] .shadowing-library-thumb img,
+html[data-theme="dark"] .practice-pane-tab {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-prompt,
+html[data-theme="dark"] #practice-section .practice-controls,
+html[data-theme="dark"] #practice-section .practice-category-sort,
+html[data-theme="dark"] .shadowing-config-state,
+html[data-theme="dark"] .shadowing-library-thumb {
+    background: var(--pl-surface-soft) !important;
+    background-color: var(--pl-surface-soft) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-pane-tab.active,
+html[data-theme="dark"] .practice-pane-tab.active {
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-primary) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-pane-tab,
+html[data-theme="dark"] .practice-pane-tab,
+html[data-theme="dark"] #practice-section .practice-pane-tab .pane-label-long,
+html[data-theme="dark"] #practice-section .practice-pane-tab .pane-label-short {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-pane-tab.active,
+html[data-theme="dark"] .practice-pane-tab.active,
+html[data-theme="dark"] #practice-section .practice-pane-tab.active .pane-label-long,
+html[data-theme="dark"] #practice-section .practice-pane-tab.active .pane-label-short {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-pane-tab:hover {
+    color: var(--pl-ink) !important;
+    background: var(--pl-surface-soft) !important;
+}
+
+/* Práctica: títulos, kickers y etiquetas oscuros -> claros */
+html[data-theme="dark"] #practice-section .practice-eyebrow,
+html[data-theme="dark"] #practice-section .practice-heading h2,
+html[data-theme="dark"] #practice-section .practice-prompt h2,
+html[data-theme="dark"] #practice-section .practice-prompt .eyebrow,
+html[data-theme="dark"] #practice-section .practice-prompt span,
+html[data-theme="dark"] #practice-section .practice-prompt p,
+html[data-theme="dark"] #practice-section .practice-category-sort,
+html[data-theme="dark"] #practice-section .practice-category-sort label,
+html[data-theme="dark"] #practice-section .practice-import-panel summary,
+html[data-theme="dark"] #practice-section .practice-audio-course-speed,
+html[data-theme="dark"] #practice-section .practice-audio-course-speed-icon {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-eyebrow,
+html[data-theme="dark"] #practice-section .practice-prompt .eyebrow,
+html[data-theme="dark"] #practice-section .practice-prompt span.listening,
+html[data-theme="dark"] #practice-section .practice-audio-course-speed-icon {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-heading h2,
+html[data-theme="dark"] #practice-section .practice-prompt h2 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-prompt p,
+html[data-theme="dark"] #practice-section .practice-category-sort,
+html[data-theme="dark"] #practice-section .practice-category-sort label {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #practice-section .shadowing-config-state {
+    color: var(--pl-muted) !important;
+}
+
+/* Notion practice dentro de Practicar */
+html[data-theme="dark"] #practice-section .text-indigo-950,
+html[data-theme="dark"] #practice-section .text-indigo-900,
+html[data-theme="dark"] #practice-section .text-indigo-800,
+html[data-theme="dark"] #practice-section .text-indigo-700,
+html[data-theme="dark"] .text-indigo-950,
+html[data-theme="dark"] .text-indigo-900,
+html[data-theme="dark"] .text-indigo-800,
+html[data-theme="dark"] .text-indigo-700 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section details.cursor-pointer,
+html[data-theme="dark"] #practice-section details.cursor-pointer summary,
+html[data-theme="dark"] #practice-section details.cursor-pointer p {
+    color: var(--pl-ink) !important;
+    background: var(--pl-primary-softer) !important;
+    border-color: var(--pl-line) !important;
+}
+
+/* Sombras de práctica: quitar inset blanco y claros */
+html[data-theme="dark"] #practice-section .practice-pane-tab.active,
+html[data-theme="dark"] #practice-section .practice-prompt,
+html[data-theme="dark"] #practice-section .practice-listen-button,
+html[data-theme="dark"] #practice-section .practice-next-button,
+html[data-theme="dark"] #practice-section .button.primary,
+html[data-theme="dark"] .button.primary,
+html[data-theme="dark"] .practice-pane-tab.active,
+html[data-theme="dark"] .practice-prompt,
+html[data-theme="dark"] .practice-listen-button,
+html[data-theme="dark"] .practice-next-button {
+    box-shadow: var(--pl-shadow) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-pane-tab.active,
+html[data-theme="dark"] #practice-section .practice-listen-button,
+html[data-theme="dark"] #practice-section .practice-next-button,
+html[data-theme="dark"] #practice-section .button.primary,
+html[data-theme="dark"] .button.primary {
+    /* reemplaza rgba(255,255,255,.22) inset */
+    box-shadow: 0 1px 2px rgba(0,0,0,.32), 0 4px 12px rgba(0,0,0,.22) !important;
+}
+
+/* Consultar IA */
+html[data-theme="dark"] .ai-image-dropzone,
+html[data-theme="dark"] .ai-image-dropzone.is-dragging,
+html[data-theme="dark"] .ai-image-dropzone:focus,
+html[data-theme="dark"] .ai-query-tile,
+html[data-theme="dark"] .ai-query-tile-open,
+html[data-theme="dark"] .ai-query-tile-open:hover,
+html[data-theme="dark"] .ai-query-tile-image,
+html[data-theme="dark"] .ai-query-tile-image-button,
+html[data-theme="dark"] .ai-query-image-remove:hover {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .ai-image-dropzone {
+    background: var(--pl-primary-softer) !important;
+}
+
+html[data-theme="dark"] .ai-query-tile-open {
+    background: var(--pl-surface) !important;
+}
+
+html[data-theme="dark"] .ai-query-tile-open:hover {
+    background: var(--pl-surface-soft) !important;
+    border-color: var(--pl-primary) !important;
+}
+
+html[data-theme="dark"] .ai-query-tile-title,
+html[data-theme="dark"] .ai-query-tile-title h4,
+html[data-theme="dark"] .ai-query-tile-open h4 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] .ai-query-tile-excerpt,
+html[data-theme="dark"] .ai-query-tile-open p,
+html[data-theme="dark"] .ai-query-tile-meta,
+html[data-theme="dark"] .ai-query-tile-kicker {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] .ai-query-tile-icon {
+    color: var(--pl-primary-dark) !important;
+    background: var(--pl-primary-softer) !important;
+}
+
+/* Mi aprendizaje: carga, noticias, textos secundarios */
+html[data-theme="dark"] .ui-loading,
+html[data-theme="dark"] #mysentences-section .ui-loading,
+html[data-theme="dark"] #mysentences-section .ui-loading span,
+html[data-theme="dark"] #mysentences-section .muted,
+html[data-theme="dark"] #mysentences-section .save-note,
+html[data-theme="dark"] #mysentences-section .field-hint,
+html[data-theme="dark"] #mysentences-section .optional,
+html[data-theme="dark"] #mysentences-section .form-stack label {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .ui-loading,
+html[data-theme="dark"] .ui-loading {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] #mysentences-section h1,
+html[data-theme="dark"] #mysentences-section h2,
+html[data-theme="dark"] #mysentences-section h3,
+html[data-theme="dark"] #mysentences-section .required,
+html[data-theme="dark"] #mysentences-section .text-red-700,
+html[data-theme="dark"] #mysentences-section .feedback.bad,
+html[data-theme="dark"] #mysentences-section .mistake-item strong {
+    color: var(--pl-ink) !important;
+}
+
+/* Nada claro en modo oscuro para estas familias. */
+html[data-theme="dark"] .shadowing-config-state,
+html[data-theme="dark"] .shadowing-library-thumb,
+html[data-theme="dark"] .ai-query-tile-open,
+html[data-theme="dark"] .ai-image-dropzone,
+html[data-theme="dark"] .practice-controls,
+html[data-theme="dark"] .practice-prompt {
+    color-scheme: dark;
+}
+
+/* Residuos detectados en auditoría oscura */
+html[data-theme="dark"] #practice-section .practice-heading h2,
+html[data-theme="dark"] #practice-section .practice-heading h2 span,
+html[data-theme="dark"] #practice-section .practice-heading h2 span.listening,
+html[data-theme="dark"] #practice-section h3,
+html[data-theme="dark"] #practice-section .practice-controls h3,
+html[data-theme="dark"] #practice-section .practice-category-sort h3 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-eyebrow,
+html[data-theme="dark"] #practice-section .practice-heading h2 span,
+html[data-theme="dark"] #practice-section .practice-heading h2 span.listening {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-heading h2 {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-category-sort p,
+html[data-theme="dark"] #practice-section .practice-intro,
+html[data-theme="dark"] #practice-section .practice-listen-hint,
+html[data-theme="dark"] #practice-section .practice-category-count {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #practice-section #practice-submit,
+html[data-theme="dark"] #practice-submit,
+html[data-theme="dark"] .practice-listen-button,
+html[data-theme="dark"] .practice-next-button {
+    box-shadow: 0 1px 2px rgba(0,0,0,.32), 0 4px 12px rgba(0,0,0,.22) !important;
+}
+
+html[data-theme="dark"] #practice-section #practice-submit:hover:not(:disabled),
+html[data-theme="dark"] #practice-submit:hover:not(:disabled),
+html[data-theme="dark"] .practice-listen-button:hover,
+html[data-theme="dark"] .practice-next-button:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,.30), 0 12px 30px rgba(0,0,0,.28) !important;
+    background: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .tag,
+html[data-theme="dark"] #mysentences-section .vocab-note-list,
+html[data-theme="dark"] #mysentences-section .vocab-note-paragraph,
+html[data-theme="dark"] #mysentences-section .vocab-note-list li,
+html[data-theme="dark"] #mysentences-section .vocab-example-en,
+html[data-theme="dark"] #mysentences-section .vocab-example-es,
+html[data-theme="dark"] #mysentences-section .vocab-note-heading,
+html[data-theme="dark"] #mysentences-section .vocab-notes-label,
+html[data-theme="dark"] #mysentences-section .sentence-notes-label {
+    color: var(--pl-ink) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .tag {
+    background: var(--pl-primary-softer) !important;
+    border: 1px solid var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .vocab-note-list,
+html[data-theme="dark"] #mysentences-section .vocab-note-paragraph,
+html[data-theme="dark"] #mysentences-section .vocab-note-list li {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .vocab-notes-label,
+html[data-theme="dark"] #mysentences-section .sentence-notes-label {
+    color: var(--pl-muted) !important;
+}
+
+html[data-theme="dark"] #mysentences-section .vocab-note-heading,
+html[data-theme="dark"] #mysentences-section .vocab-example-en {
+    color: var(--pl-primary-dark) !important;
+}
+
+html[data-theme="dark"] #practice-section .practice-heading p {
+    color: var(--pl-muted) !important;
+}
