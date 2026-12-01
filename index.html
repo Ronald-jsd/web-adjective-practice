@@ -789,7 +789,9 @@
                     <div id="notice" class="notice hidden" role="status"></div>
                     <section id="add-screen" class="screen active">
                         <div class="section-heading"><div><p class="eyebrow">CAPTURA RÁPIDA</p><h2 id="form-title">Una frase que quieres recordar</h2></div></div>
-                        <form id="sentence-form" class="panel form-stack">
+                        <details id="sentence-form-details" class="collapsible-form">
+                            <summary>➕ Agregar una frase</summary>
+                            <form id="sentence-form" class="panel form-stack">
                             <input type="hidden" name="id">
                             <label>Frase o idea <span class="required">Obligatorio</span><textarea name="englishText" rows="3" required placeholder="Escribe en inglés o español: I want a table for two / Quiero una mesa para dos"></textarea><small class="field-hint">Escribe una frase o un patrón en inglés o español, aunque no estés seguro de la gramática. La IA lo convertirá en una frase natural en inglés.</small></label>
                             <div class="sentence-ai-row">
@@ -805,13 +807,16 @@
                             </div>
                             <label>Notas <span class="optional">Opcional</span><textarea name="notes" rows="4" maxlength="2000" placeholder="Usos:&#10;- ...&#10;- ...&#10;Cuándo usarla:&#10;- ..."></textarea><small class="field-hint">Puedes escribir texto libre o secciones como «Usos:», «Cuándo usarla:» y «Errores comunes:». Se mostrarán ordenadas al guardar.</small></label>
                             <div class="form-actions"><button class="button primary" type="submit">Guardar frase</button><button class="button secondary hidden" id="cancel-edit" type="button">Cancelar edición</button><span class="save-note">Se guarda al instante en tu cuenta.</span></div>
-                        </form>
+                            </form>
+                        </details>
                         <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mis frases</h2></div><div class="list-controls"><label class="list-sort">Ordenar<select id="sentence-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguas</option><option value="english-asc">Inglés A–Z</option><option value="english-desc">Inglés Z–A</option><option value="spanish-asc">Español A–Z</option><option value="next-review">Próximo repaso</option><option value="review-state">Estado de repaso</option><option value="most-practiced">Más practicadas</option></select></label><input id="search-input" class="search" type="search" placeholder="Buscar en mis frases…" aria-label="Buscar frases" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div></div>
                         <div id="sentence-list" class="sentence-list"></div>
                     </section>
                     <section id="vocabulary-screen" class="screen">
                         <div class="section-heading"><div><p class="eyebrow">TU VOCABULARIO PERSONAL</p><h2>Palabras y expresiones</h2><p class="muted">Guarda vocabulario con su significado y ejemplo bilingüe. También aparece como categoría propia en Practicar.</p></div></div>
-                        <form id="vocabulary-form" class="panel form-stack">
+                        <details id="vocabulary-form-details" class="collapsible-form">
+                            <summary>➕ Agregar vocabulario</summary>
+                            <form id="vocabulary-form" class="panel form-stack">
                             <input type="hidden" name="id">
                             <div class="form-grid">
                                 <label>Palabra o expresión <span class="required">Obligatorio</span>
@@ -834,7 +839,8 @@
                                 <span>Al completar con IA, incluir también «Notas y usos»</span>
                             </label>
                             <div class="form-actions"><button class="button primary" type="submit">Guardar vocabulario</button><button class="button secondary hidden" id="cancel-vocabulary-edit" type="button">Cancelar edición</button></div>
-                        </form>
+                            </form>
+                        </details>
                         <div class="section-heading list-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Mi vocabulario</h2></div><div class="list-controls"><label class="list-sort">Ordenar<select id="vocabulary-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="word-asc">Palabra A–Z</option><option value="word-desc">Palabra Z–A</option><option value="spanish-asc">Español A–Z</option><option value="example-first">Con ejemplo primero</option></select></label><input id="vocabulary-search-input" class="search" type="search" placeholder="Buscar en mi vocabulario…" aria-label="Buscar vocabulario" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div></div>
                         <div id="vocabulary-list" class="sentence-list"><div class="empty">Abre esta pestaña para cargar tu vocabulario.</div></div>
                     </section>

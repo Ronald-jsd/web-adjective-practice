@@ -258,3 +258,14 @@
     #mysentences-section .practice-actions .practice-next{width:100%;min-height:48px}
     #mysentences-section .practice-steps{font-size:12px}
 }
+
+/* Formulario de crear/editar colapsable: no ocupa espacio cuando está cerrado. */
+.collapsible-form{margin:0 0 18px}
+.collapsible-form>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--green);font:700 14px "DM Sans",sans-serif;box-shadow:0 5px 20px #23352d08}
+.collapsible-form>summary::-webkit-details-marker{display:none}
+.collapsible-form>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s ease}
+.collapsible-form>summary:hover{border-color:#86ad98}
+.collapsible-form[open]>summary{margin-bottom:12px}
+.collapsible-form[open]>summary::after{transform:rotate(180deg)}
+.collapsible-form>form{margin-top:0}
+@media(max-width:700px){.collapsible-form>summary{padding:12px 14px}}

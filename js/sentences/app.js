@@ -416,6 +416,8 @@ function renderVocabularyList() {
             form.elements.notes.value = vocabulary.notes || ""
             form.querySelector('[type="submit"]').textContent = "Guardar cambios"
             byId("cancel-vocabulary-edit").classList.remove("hidden")
+            const vocabularyDetails = byId("vocabulary-form-details")
+            if (vocabularyDetails) vocabularyDetails.open = true
             byId("vocabulary-ai-status").textContent = VOCABULARY_AI_HINT
             form.elements.word.focus()
         })
@@ -993,6 +995,8 @@ function beginEdit(sentence) {
     byId("form-title").textContent = "Edit your sentence"
     form.querySelector('[type="submit"]').textContent = "Save changes"
     byId("cancel-edit").classList.remove("hidden")
+    const sentenceDetails = byId("sentence-form-details")
+    if (sentenceDetails) sentenceDetails.open = true
     switchScreen("add")
     form.elements.englishText.focus()
 }
@@ -1003,6 +1007,8 @@ function resetForm() {
     byId("form-title").textContent = "Una frase que quieres recordar"
     byId("sentence-form").querySelector('[type="submit"]').textContent = "Guardar frase"
     byId("cancel-edit").classList.add("hidden")
+    const sentenceDetails = byId("sentence-form-details")
+    if (sentenceDetails) sentenceDetails.open = false
 }
 
 function resetVocabularyForm() {
@@ -1012,6 +1018,8 @@ function resetVocabularyForm() {
     form.querySelector('[type="submit"]').textContent = "Guardar vocabulario"
     byId("cancel-vocabulary-edit").classList.add("hidden")
     byId("vocabulary-ai-status").textContent = VOCABULARY_AI_HINT
+    const vocabularyDetails = byId("vocabulary-form-details")
+    if (vocabularyDetails) vocabularyDetails.open = false
 }
 
 async function loadVocabulary() {
