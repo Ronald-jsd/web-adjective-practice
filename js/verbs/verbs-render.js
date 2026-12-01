@@ -308,7 +308,11 @@ export function renderVerbCategories() {
     const rows = verbCategories.map(category => {
         const visible = filterFavoriteVerbs(verbsData.filter(v => v.category === category))
         const favorites = visible.filter(v => store.favoriteSet.has(getFavoriteKey('verb', v.id))).length
-        return { category, count: visible.length, favorites }
+        const latestCreated = visible.reduce((latest, verb) => {
+            const time = new Date(verb.created_at || 0).getTime()
+            return Number.isFinite(time) && time > latest ? time : latest
+        }, 0)
+        return { category, count: visible.length, favorites, latestCreated }
     })
 
     const sortedRows = applyVerbCategorySort(rows, getVerbSortChoice('category-grid'))

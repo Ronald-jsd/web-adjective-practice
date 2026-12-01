@@ -8,7 +8,7 @@ import { renderGroupWordButton } from "./word-groups/modal.js";
 import { getFavoriteKey } from "./favorites.js";
 import { renderExampleLines, splitCatalogExamples } from "./search-utils.js";
 import { deriveAdjectiveDerivedFields, derivedDisplayCell } from "./adjective-derived.js";
-import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, combineComparators } from "./sorting.js";
+import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, dateDesc, combineComparators } from "./sorting.js";
 
 const SUBCAT_PAGE_SIZE_OPTIONS = [10, 15, 25, 50, 100];
 const SUBCAT_DEFAULT_PAGE_SIZE = 15;
@@ -55,6 +55,9 @@ function sortCategoryItems(items) {
             (left, right) => (isCustomItem(left) ? 0 : 1) - (isCustomItem(right) ? 0 : 1),
             compareItemsByLearning
         ),
+        // Los personales usan su created_at; los de la guía no tienen fecha y
+        // conservan el orden recibido.
+        "recent": dateDesc(item => item[8]),
         // «Orden de la guía» conserva la secuencia en la que llegaron los datos.
         "guide": null
     });
@@ -202,6 +205,7 @@ function openCategoryView(data) {
                         `custom_${customItem.id}`,
                         customItem.id,
                         customItem.sort_order || 0,
+                        customItem.created_at || "",
                     ]);
                 }
             });
@@ -367,6 +371,7 @@ function openCategoryView(data) {
                             <span>Ordenar</span>
                             <select id="category-items-sort" class="border rounded-md px-2 py-1.5 bg-white text-sm">
                                 <option value="learning">Prioridad de aprendizaje</option>
+                                <option value="recent">Más recientes</option>
                                 <option value="guide">Orden de la guía</option>
                                 <option value="word-asc">Inglés A–Z</option>
                                 <option value="word-desc">Inglés Z–A</option>

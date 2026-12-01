@@ -5,7 +5,7 @@ import { markCatalogFresh } from './catalog-freshness.js'
 import { CATEGORY_TREE_COLUMNS, CUSTOM_ITEM_COLUMNS } from './supabase-columns.js'
 import { showLoading, hideLoading } from './ui-status.js'
 import { cacheSnapshot, readSnapshot, readCachedRows, cacheRowsPreservingPending, TABLES } from './offline/cache.js'
-import { readSortChoice, sortByChoice, textAsc, textDesc, numberAsc, numberDesc, combineComparators } from './sorting.js'
+import { readSortChoice, sortByChoice, textAsc, textDesc, dateDesc, numberAsc, numberDesc, combineComparators } from './sorting.js'
 
 async function readLocalCategories() {
     return loadFromCache() || await readSnapshot('categories') || null
@@ -35,7 +35,8 @@ function formatCustomItem(item) {
         item.example_es || '',
         `custom_${item.id}`,
         item.id,
-        item.sort_order || 0
+        item.sort_order || 0,
+        item.created_at || ''
     ]
 }
 
@@ -355,7 +356,17 @@ function renderCategories(data) {
             acc + (sub.items || []).filter(item =>
                 String(item?.[5] ?? '').startsWith('custom_')
             ).length, 0)
-        return { cat, totalItems, customCount }
+        // La fecha más reciente de las palabras personales de la categoría.
+        // Las tarjetas base no tienen fecha y quedan después, en orden de guía.
+        const latestPersonal = cat.subcategories.reduce((latest, sub) => {
+            for (const item of sub.items || []) {
+                if (!String(item?.[5] ?? '').startsWith('custom_')) continue
+                const time = new Date(item?.[8] || 0).getTime()
+                if (Number.isFinite(time) && time > latest) latest = time
+            }
+            return latest
+        }, 0)
+        return { cat, totalItems, customCount, latestPersonal }
     })
 
     const sortChoice = readSortChoice('categories', 'guide')
@@ -365,6 +376,7 @@ function renderCategories(data) {
         'terms-desc': combineComparators(numberDesc(row => row.totalItems), textAsc(row => row.cat.title)),
         'terms-asc': combineComparators(numberAsc(row => row.totalItems), textAsc(row => row.cat.title)),
         'personal-desc': combineComparators(numberDesc(row => row.customCount), textAsc(row => row.cat.title)),
+        'recent': dateDesc(row => row.latestPersonal),
         // «Orden de la guía» conserva el orden recibido.
         'guide': null
     })

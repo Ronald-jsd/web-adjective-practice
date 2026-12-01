@@ -31,7 +31,7 @@ import { isCatalogFresh, markCatalogFresh } from "./catalog-freshness.js";
 import { createQuestionPracticeCategory, QUESTION_PRACTICE_CATEGORY_ID } from "./questions/model.js";
 import { CUSTOM_ITEM_COLUMNS, PRACTICE_VERB_COLUMNS } from "./supabase-columns.js";
 import { isOnline } from "./offline/sync.js";
-import { readSortChoice, bindSortSelect, sortByChoice, textAsc, textDesc, numberAsc, numberDesc, combineComparators } from "./sorting.js";
+import { readSortChoice, bindSortSelect, sortByChoice, textAsc, textDesc, dateDesc, numberAsc, numberDesc, combineComparators } from "./sorting.js";
 
 const PROGRESS_STORAGE_KEY = "vocabulary_practice_progress_v1";
 const CATEGORY_SELECTION_STORAGE_KEY = "practice_selected_categories_v1";
@@ -555,10 +555,27 @@ function clearFeedback() {
     }
 }
 
+/* Fecha más reciente de una categoría: la de la propia categoría o la del
+ * elemento personal más nuevo que contiene. Las categorías de la guía no
+ * tienen fecha y quedan después, conservando su orden. */
+function categoryLatestDate(category) {
+    let latest = new Date(category.createdAt || category.created_at || 0).getTime() || 0;
+    for (const subcategory of category.subcategories || []) {
+        for (const item of subcategory.items || []) {
+            const value = Array.isArray(item) ? item[8] : item?.created_at;
+            if (!value) continue;
+            const time = new Date(value).getTime();
+            if (Number.isFinite(time) && time > latest) latest = time;
+        }
+    }
+    return latest;
+}
+
 function sortPracticeCategories(categories) {
     const isSelected = category => selectedCategories.has(String(category.id));
     return sortByChoice(categories, readSortChoice("practice-categories", "guide"), {
         "guide": null,
+        "recent": dateDesc(categoryLatestDate),
         "name-asc": textAsc(category => category.title),
         "name-desc": textDesc(category => category.title),
         "count-desc": combineComparators(numberDesc(category => category.itemCount), textAsc(category => category.title)),
@@ -1182,10 +1199,15 @@ async function initializePractice(categories = [], options = {}) {
     }
     if (userId && practiceSentencesCache && practiceSentencesUserId === userId
         && practiceSentencesCache.length) {
+        const latestSentence = practiceSentencesCache.reduce((latest, sentence) => {
+            const time = new Date(sentence.created_at || 0).getTime();
+            return Number.isFinite(time) && time > latest ? time : latest;
+        }, 0);
         practiceCategories = [...practiceCategories, {
             id: "personal-sentences",
             title: "Mis frases",
             icon: "💬",
+            createdAt: latestSentence || null,
             subcategories: [{
                 id: "saved-sentences",
                 title: "Frases guardadas",

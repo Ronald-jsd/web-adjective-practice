@@ -8,7 +8,7 @@ import {
 } from './verbs-state.js'
 import {
     readSortChoice, writeSortChoice, sortByChoice,
-    textAsc, textDesc, numberAsc, numberDesc, combineComparators, favoriteFirst
+    textAsc, textDesc, dateDesc, numberAsc, numberDesc, combineComparators, favoriteFirst
 } from '../sorting.js'
 
 const isVerbFavorite = verb => store.favoriteSet.has(getFavoriteKey('verb', verb.id))
@@ -18,6 +18,8 @@ const isVerbFavorite = verb => store.favoriteSet.has(getFavoriteKey('verb', verb
 const VERB_COMPARATORS = {
     'guide': null,
     'relevance': null,
+    // Los verbos generados guardan created_at; los de la guía quedan después.
+    'recent': dateDesc(verb => verb.created_at),
     'favorites-first': favoriteFirst(isVerbFavorite, textAsc(verb => verb.verb)),
     'verb-asc': combineComparators(textAsc(verb => verb.verb), textAsc(verb => verb.translation)),
     'verb-desc': combineComparators(textDesc(verb => verb.verb), textAsc(verb => verb.translation)),
@@ -34,7 +36,8 @@ const VERB_CATEGORY_COMPARATORS = {
     'name-desc': textDesc(row => row.category),
     'count-desc': combineComparators(numberDesc(row => row.count), textAsc(row => row.category)),
     'count-asc': combineComparators(numberAsc(row => row.count), textAsc(row => row.category)),
-    'favorites-first': combineComparators(numberDesc(row => row.favorites), textAsc(row => row.category))
+    'favorites-first': combineComparators(numberDesc(row => row.favorites), textAsc(row => row.category)),
+    'recent': dateDesc(row => row.latestCreated)
 }
 
 export const VERB_SORT_SCOPES = {
@@ -62,7 +65,7 @@ export function syncVerbSortState(choice) {
         setSortState({ mode: 'favorites', column: null, direction: 'asc' })
         return
     }
-    if (!choice || choice === 'guide' || choice === 'relevance') {
+    if (!choice || choice === 'guide' || choice === 'relevance' || choice === 'recent') {
         setSortState({ mode: 'guide', column: null, direction: 'asc' })
         return
     }

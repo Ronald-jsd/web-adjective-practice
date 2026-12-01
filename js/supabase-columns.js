@@ -46,7 +46,8 @@ export const VERB_COLUMNS = [
     "translation_noun",
     "example_noun",
     "example_noun_translation",
-    "notes"
+    "notes",
+    "created_at"
 ].join(",")
 
 /* Columnas que Ejercicios y Escucha continua necesitan de `verbs`.

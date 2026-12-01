@@ -7,7 +7,7 @@ import { getFavoriteKey } from './favorites.js'
 import { matchesSearchTerms, renderExampleLines, splitCatalogExamples } from './search-utils.js'
 import { isSignedIn } from './auth-required.js'
 import { deriveAdjectiveDerivedFields, derivedDisplayCell } from './adjective-derived.js'
-import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, combineComparators } from './sorting.js'
+import { bindSortSelect, favoriteFirst, readSortChoice, sortByChoice, textAsc, textDesc, dateDesc, combineComparators } from './sorting.js'
 
 const PAGE_SIZE_OPTIONS = [10, 15, 25, 50, 100]
 const DEFAULT_PAGE_SIZE = 15
@@ -81,6 +81,7 @@ function performSearch(query) {
                     id: `custom_${customItem.id}`,
                     isCustom: true,
                     customData: customItem,
+                    created_at: customItem.created_at || '',
                     itemIndex: 0
                 })
             }
@@ -138,6 +139,7 @@ export function showFavoriteAdjectives() {
             id: `custom_${customItem.id}`,
             isCustom: true,
             customData: customItem,
+            created_at: customItem.created_at || '',
             itemIndex: 0
         })
     })
@@ -195,6 +197,7 @@ function sortedSearchResults() {
     const choice = readSortChoice('search-results', 'relevance')
     const isFavorite = item => store.favoriteSet.has(getFavoriteKey('adjective', item.id))
     return sortByChoice(store.currentSearchResults, choice, {
+        'recent': dateDesc(item => item.created_at || item.customData?.created_at),
         'word-asc': textAsc(item => item.word),
         'word-desc': textDesc(item => item.word),
         'spanish-asc': combineComparators(textAsc(item => item.spanish), textAsc(item => item.word)),
