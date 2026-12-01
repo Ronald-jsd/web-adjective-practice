@@ -1716,3 +1716,108 @@ html[data-theme="dark"] body #practice-section .shadowing-config-state {
     border-color: var(--pl-line) !important;
     color: var(--pl-ink) !important;
 }
+
+/* Modo oscuro: sin sombras en absoluto. */
+html[data-theme="dark"] body *,
+html[data-theme="dark"] body *::before,
+html[data-theme="dark"] body *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Modo oscuro: no texto blanco puro. */
+html[data-theme="dark"] body *,
+html[data-theme="dark"] body .text-white,
+html[data-theme="dark"] body .text-gray-50,
+html[data-theme="dark"] body .text-gray-100,
+html[data-theme="dark"] body .text-slate-50,
+html[data-theme="dark"] body .text-slate-100 {
+    color: var(--pl-ink) !important;
+}
+
+/* Modo oscuro: no blanco puro en fondos/bordes de cards y elementos. */
+html[data-theme="dark"] body * {
+    border-top-color: var(--pl-line) !important;
+    border-right-color: var(--pl-line) !important;
+    border-bottom-color: var(--pl-line) !important;
+    border-left-color: var(--pl-line) !important;
+}
+
+html[data-theme="dark"] body .panel,
+html[data-theme="dark"] body .category-card,
+html[data-theme="dark"] body .sentence-item,
+html[data-theme="dark"] body .exercise-card,
+html[data-theme="dark"] body .practice-controls,
+html[data-theme="dark"] body .practice-prompt,
+html[data-theme="dark"] body .practice-card,
+html[data-theme="dark"] body .shadowing-pane,
+html[data-theme="dark"] body .shadowing-library-card,
+html[data-theme="dark"] body .word-groups-dialog,
+html[data-theme="dark"] body table {
+    background: var(--pl-surface) !important;
+    background-color: var(--pl-surface) !important;
+    border-color: var(--pl-line) !important;
+    color: var(--pl-ink) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* ABSOLUTO: sin sombras en modo oscuro, incluidas clases con !important previas. */
+html[data-theme="dark"] body *[class],
+html[data-theme="dark"] body *[class]::before,
+html[data-theme="dark"] body *[class]::after,
+html[data-theme="dark"] body *::before,
+html[data-theme="dark"] body *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body .panel,
+html[data-theme="dark"] body .category-card,
+html[data-theme="dark"] body .sentence-item,
+html[data-theme="dark"] body .exercise-card,
+html[data-theme="dark"] body .practice-pane-tab,
+html[data-theme="dark"] body .practice-pane-tab.active,
+html[data-theme="dark"] body .practice-prompt,
+html[data-theme="dark"] body .practice-listen-button,
+html[data-theme="dark"] body .practice-next-button,
+html[data-theme="dark"] body .button,
+html[data-theme="dark"] body .button.primary,
+html[data-theme="dark"] body .button.secondary,
+html[data-theme="dark"] body .nav-tab,
+html[data-theme="dark"] body .nav-tab.active,
+html[data-theme="dark"] body .tab,
+html[data-theme="dark"] body .tab.active,
+html[data-theme="dark"] body .theme-toggle,
+html[data-theme="dark"] body .shadowing-config-button,
+html[data-theme="dark"] body .shadowing-word,
+html[data-theme="dark"] body .shadowing-score-panel,
+html[data-theme="dark"] body .word-groups-dialog,
+html[data-theme="dark"] body .word-groups-member,
+html[data-theme="dark"] body .word-groups-member.active,
+html[data-theme="dark"] body .verbs-table-view,
+html[data-theme="dark"] body table {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #practice-section *,
+html[data-theme="dark"] body #practice-section *::before,
+html[data-theme="dark"] body #practice-section *::after,
+html[data-theme="dark"] body #practice-section *[class] {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="dark"] body #practice-section .practice-pane-tab,
+html[data-theme="dark"] body #practice-section .practice-pane-tab.active,
+html[data-theme="dark"] body #practice-section .practice-prompt,
+html[data-theme="dark"] body #practice-section .practice-listen-button,
+html[data-theme="dark"] body #practice-section .practice-next-button,
+html[data-theme="dark"] body #practice-section #practice-submit,
+html[data-theme="dark"] body #practice-section .button,
+html[data-theme="dark"] body #practice-section .button.primary,
+html[data-theme="dark"] body #practice-section .shadowing-config-button {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
