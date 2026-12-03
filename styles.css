@@ -2226,3 +2226,15 @@
 #chunks-section .chunk-example-row{background:var(--pl-surface,#fff)}
 #chunks-section .chunk-hide-toggle{margin-top:0;align-self:end}
 @media(max-width:700px){#chunks-section .chunk-card{grid-template-columns:1fr}#chunks-section .chunk-card-actions{flex-direction:row;justify-self:start}#chunks-section .chunk-element{grid-template-columns:1fr auto}#chunks-section .chunk-element .chunk-label{grid-column:1/-1}}
+
+/* Chunks v5: siempre visible al inicio + cards mas compactas. */
+#chunks-section .chunk-card{padding:8px;gap:6px;border-radius:12px}
+#chunks-section .chunk-elements{gap:5px}
+#chunks-section .chunk-element{padding:6px 8px;gap:6px;border-radius:9px;font-size:12px;line-height:1.25;min-height:34px}
+#chunks-section .chunk-label{font-size:9px;line-height:1.1;letter-spacing:.06em}
+#chunks-section .chunk-value{font-size:13px;line-height:1.2}
+#chunks-section .chunk-card-actions{gap:5px}
+#chunks-section .chunks-list{gap:7px}
+#chunks-section .chunk-panel{padding:10px}
+#chunks-section .chunks-list .chunk-card{min-height:0}
+@media(max-width:700px){#chunks-section .chunk-card{padding:8px}#chunks-section .chunk-element{padding:6px 8px;min-height:32px}}

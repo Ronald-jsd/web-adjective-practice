@@ -68,15 +68,17 @@ export function initializeChunksApp() {
     const syncHideToggle = () => {
         if (!hideToggle) return
         const mode = getHideMode()
-        const english = mode === "english"
+        const title = mode === "english" ? "Esconder español" : mode === "spanish" ? "Mostrar todo" : "Esconder inglés"
         hideToggle.dataset.mode = mode
-        hideToggle.setAttribute("aria-pressed", english ? "true" : "false")
-        hideToggle.setAttribute("title", english ? "Esconder inglés" : "Esconder español")
-        hideToggle.setAttribute("aria-label", english ? "Esconder inglés" : "Esconder español")
+        hideToggle.setAttribute("aria-pressed", mode === "all" ? "false" : "true")
+        hideToggle.setAttribute("title", title)
+        hideToggle.setAttribute("aria-label", title)
+        hideToggle.textContent = mode === "all" ? "🙈" : "🙉"
     }
     syncHideToggle()
     hideToggle?.addEventListener("click", () => {
-        setHideMode(getHideMode() === "english" ? "spanish" : "english")
+        const mode = getHideMode()
+        setHideMode(mode === "all" ? "english" : mode === "english" ? "spanish" : "all")
         syncHideToggle()
         renderChunks()
     })

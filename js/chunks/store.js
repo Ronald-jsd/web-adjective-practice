@@ -150,9 +150,9 @@ export function gradeChunk(id, grade) {
 export function getHideMode() {
     try {
         const value = localStorage.getItem(HIDE_KEY)
-        return value === "english" || value === "spanish" ? value : "english"
+        return value === "english" || value === "spanish" ? value : "all"
     } catch {
-        return "english"
+        return "all"
     }
 }
 
