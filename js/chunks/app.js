@@ -49,7 +49,7 @@ function renderChunks() {
     if (count) count.textContent = `${rows.length} ${rows.length === 1 ? "chunk" : "chunks"}`
     host.innerHTML = rows.length
         ? rows.map(row => renderChunkCard(row, hideMode)).join("")
-        : `<div class="chunk-empty"><p>No hay chunks todavía.</p><button type="button" class="chunk-icon-button chunk-add-button" data-action="open-form" title="Agregar chunk" aria-label="Agregar chunk" onclick="window.openChunkForm?.()">➕</button></div>`
+        : `<div class="chunk-empty"><p>No hay chunks todavía.</p></div>`
 }
 
 function speak(text, lang) {
@@ -64,15 +64,24 @@ export function initializeChunksApp() {
     }
     initialized = true
 
-    const hideSelect = byId("chunk-hide-mode")
-    if (hideSelect) hideSelect.value = getHideMode()
-    const sortSelect = byId("chunks-sort")
-    if (sortSelect) sortSelect.value = getSortChoice()
-
-    byId("chunk-hide-mode")?.addEventListener("change", event => {
-        setHideMode(event.target.value)
+    const hideToggle = byId("chunk-hide-toggle")
+    const syncHideToggle = () => {
+        if (!hideToggle) return
+        const mode = getHideMode()
+        const english = mode === "english"
+        hideToggle.dataset.mode = mode
+        hideToggle.setAttribute("aria-pressed", english ? "true" : "false")
+        hideToggle.setAttribute("title", english ? "Esconder inglés" : "Esconder español")
+        hideToggle.setAttribute("aria-label", english ? "Esconder inglés" : "Esconder español")
+    }
+    syncHideToggle()
+    hideToggle?.addEventListener("click", () => {
+        setHideMode(getHideMode() === "english" ? "spanish" : "english")
+        syncHideToggle()
         renderChunks()
     })
+    const sortSelect = byId("chunks-sort")
+    if (sortSelect) sortSelect.value = getSortChoice()
     byId("chunks-sort")?.addEventListener("change", event => {
         setSortChoice(event.target.value)
         renderChunks()
@@ -85,7 +94,6 @@ export function initializeChunksApp() {
         if (details) details.open = true
         byId("chunk-form")?.elements?.chunk?.focus?.()
     }
-    byId("chunk-form-add")?.addEventListener("click", () => window.openChunkForm?.())
 
     byId("chunk-form")?.addEventListener("submit", async event => {
         event.preventDefault()

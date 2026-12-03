@@ -765,8 +765,7 @@
         <div id="chunks-section" class="section">
             <section class="chunk-shell">
                 <div class="section-heading">
-                    <div><p class="eyebrow">EXPRESIONES COMPLETAS</p><h2>Chunks</h2><p class="muted">Guarda chunks con traducción, ejemplo y reproducción. Tapa inglés o español y practica en tu mente; luego revela y califica tu recuerdo.</p></div>
-                    <button id="chunk-form-add" class="chunk-icon-button chunk-add-button" type="button" title="Agregar chunk" aria-label="Agregar chunk" onclick="window.openChunkForm?.()">➕</button>
+                    <div><p class="eyebrow">EXPRESIONES COMPLETAS</p><h2>Chunks</h2><p class="muted">Guarda chunks con traducción, ejemplo y reproducción. Usa el botón general para esconder inglés o español y practicar.</p></div>
                 </div>
 
                 <details id="chunk-form-details" class="chunk-form-details">
@@ -791,7 +790,7 @@
 
                 <section class="chunk-panel">
                     <div class="chunk-controls">
-                        <label>Tapar<select id="chunk-hide-mode"><option value="english">Inglés</option><option value="spanish">Español</option></select></label>
+                        <button id="chunk-hide-toggle" class="chunk-icon-button chunk-hide-toggle" type="button" title="Esconder inglés" aria-label="Esconder inglés" aria-pressed="true" data-mode="english">🙈</button>
                         <label>Ordenar<select id="chunks-sort">
                             <option value="newest">Más recientes</option>
                             <option value="oldest">Más antiguas</option>

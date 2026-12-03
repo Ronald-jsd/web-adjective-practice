@@ -2213,3 +2213,16 @@
 #chunks-section .chunk-reveal-button{font-size:15px}
 #chunks-section .chunk-empty .chunk-icon-button{width:40px;height:40px;font-size:18px}
 @media(max-width:700px){#chunks-section .chunk-toolbar{display:flex;flex-wrap:wrap;justify-content:flex-end;width:auto;grid-template-columns:none}#chunks-section .chunk-toolbar .chunk-icon-button,#chunks-section .chunk-toolbar .chunk-button{width:34px}}
+
+/* Chunks v4: solo elementos + iconos de audio/editar/borrar + esconder general. */
+#chunks-section .chunk-card{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px;padding:12px;border-radius:14px;box-shadow:none!important}
+#chunks-section .chunk-elements{display:grid;gap:7px;min-width:0}
+#chunks-section .chunk-element{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;padding:8px 9px;border:1px solid var(--pl-line,#e2e8f0);border-radius:10px;background:var(--pl-surface-soft,#f1f5f9);color:var(--pl-ink,#0f172a);font-size:13px;line-height:1.35}
+#chunks-section .chunk-element .chunk-label{margin:0}
+#chunks-section .chunk-element span,#chunks-section .chunk-value{overflow-wrap:anywhere}
+#chunks-section .chunk-side.chunk-hideable.is-covered{background:var(--pl-surface,#fff);color:var(--pl-muted,#64748b)}
+#chunks-section .chunk-side.chunk-hideable.is-covered .chunk-value{color:transparent;background:var(--pl-surface-soft,#f1f5f9);border-radius:5px;min-width:70px;text-shadow:none;user-select:none}
+#chunks-section .chunk-card-actions{display:flex;gap:6px;flex-direction:column;justify-self:end;align-self:start}
+#chunks-section .chunk-example-row{background:var(--pl-surface,#fff)}
+#chunks-section .chunk-hide-toggle{margin-top:0;align-self:end}
+@media(max-width:700px){#chunks-section .chunk-card{grid-template-columns:1fr}#chunks-section .chunk-card-actions{flex-direction:row;justify-self:start}#chunks-section .chunk-element{grid-template-columns:1fr auto}#chunks-section .chunk-element .chunk-label{grid-column:1/-1}}
