@@ -169,18 +169,6 @@ export function initializeChunksApp() {
             speak(play, target.dataset.lang)
             return
         }
-        if (target.dataset.action === "play-chunk" || target.dataset.action === "play-example") return
-        if (target.dataset.action === "reveal") {
-            event.preventDefault()
-            event.stopPropagation()
-            target.closest(".chunk-card")?.querySelectorAll(".chunk-hideable").forEach(el => el.classList.remove("is-covered"))
-            return
-        }
-        if (target.dataset.grade && id) {
-            gradeChunk(id, target.dataset.grade)
-            renderChunks()
-            return
-        }
         if (target.dataset.action === "edit" && id) {
             const row = listChunks().find(item => String(item.id) === String(id))
             if (row) beginChunkEdit(row)
@@ -195,14 +183,7 @@ export function initializeChunksApp() {
         }
     })
 
-    // Tocar una tarjeta tapada la revela; tocar 🔊 no revela sin querer.
-    byId("chunks-list")?.addEventListener("click", event => {
-        const hideable = event.target.closest(".chunk-hideable")
-        if (!hideable) return
-        if (event.target.closest("[data-play]")) return
-        hideable.classList.toggle("is-covered")
-    }, true)
-
+    // El ocultar se controla solo con el botón general; no al hacer clic en palabras.
     renderChunks()
     window.addEventListener("chunks-changed", renderChunks)
 }

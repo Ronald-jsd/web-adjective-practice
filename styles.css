@@ -2238,3 +2238,10 @@
 #chunks-section .chunk-panel{padding:10px}
 #chunks-section .chunks-list .chunk-card{min-height:0}
 @media(max-width:700px){#chunks-section .chunk-card{padding:8px}#chunks-section .chunk-element{padding:6px 8px;min-height:32px}}
+
+/* Chunks v6: esconder tambien ejemplos; no ocultar haciendo clic en palabras. */
+#chunks-section .chunk-hideable{cursor:default}
+#chunks-section .chunk-example-row.chunk-hideable.is-covered{background:var(--pl-surface,#fff);color:var(--pl-muted,#64748b)}
+#chunks-section .chunk-example-row.chunk-hideable.is-covered .chunk-example-value{color:transparent;background:var(--pl-surface-soft,#f1f5f9);border-radius:5px;min-width:70px;text-shadow:none;user-select:none}
+#chunks-section .chunk-side.chunk-hideable.is-covered .chunk-value{color:transparent;background:var(--pl-surface-soft,#f1f5f9);border-radius:5px;min-width:70px;text-shadow:none;user-select:none}
+#chunks-section .chunk-hideable.is-covered::after{content:"escondido";font-size:9px;color:var(--pl-muted,#64748b)}

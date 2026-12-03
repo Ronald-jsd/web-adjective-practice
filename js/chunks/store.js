@@ -271,8 +271,12 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
     const exampleEs = esc(row.exampleEs)
     const englishCovered = hideMode === "english" ? "is-covered" : ""
     const spanishCovered = hideMode === "spanish" ? "is-covered" : ""
+    const exampleEnCovered = hideMode === "english" ? "is-covered" : ""
+    const exampleEsCovered = hideMode === "spanish" ? "is-covered" : ""
     const englishText = hideMode === "english" ? "▰▰▰▰▰▰" : chunk
     const spanishText = hideMode === "spanish" ? "▰▰▰▰▰▰" : spanish
+    const exampleEnText = hideMode === "english" ? "▰▰▰▰▰▰" : exampleEn
+    const exampleEsText = hideMode === "spanish" ? "▰▰▰▰▰▰" : exampleEs
 
     return `
         <article class="chunk-card" data-chunk-id="${id}">
@@ -288,16 +292,16 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
                     <button type="button" class="chunk-icon-button" data-play="${spanish}" data-lang="es" title="Reproducir español" aria-label="Reproducir español">🔊</button>
                 </div>
                 ${exampleEn ? `
-                    <div class="chunk-element chunk-example-row">
+                    <div class="chunk-element chunk-example-row chunk-hideable ${exampleEnCovered}" data-field="example-en">
                         <span class="chunk-label">Ejemplo EN</span>
-                        <span>${exampleEn}</span>
+                        <span class="chunk-example-value">${exampleEnText}</span>
                         <button type="button" class="chunk-icon-button" data-play="${exampleEn}" data-lang="en" title="Reproducir ejemplo inglés" aria-label="Reproducir ejemplo inglés">🔊</button>
                     </div>
                 ` : ""}
                 ${exampleEs ? `
-                    <div class="chunk-element chunk-example-row">
+                    <div class="chunk-element chunk-example-row chunk-hideable ${exampleEsCovered}" data-field="example-es">
                         <span class="chunk-label">Ejemplo ES</span>
-                        <span>${exampleEs}</span>
+                        <span class="chunk-example-value">${exampleEsText}</span>
                         <button type="button" class="chunk-icon-button" data-play="${exampleEs}" data-lang="es" title="Reproducir ejemplo español" aria-label="Reproducir ejemplo español">🔊</button>
                     </div>
                 ` : ""}
