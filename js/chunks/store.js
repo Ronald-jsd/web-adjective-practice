@@ -270,53 +270,70 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
     const exampleEn = esc(row.exampleEn)
     const exampleEs = esc(row.exampleEs)
     const notes = esc(row.notes)
-    const state = reviewStateLabel(row)
-    const due = isDue(row) ? "Repaso disponible" : "Fecha programada"
+    const source = esc(row.source)
+    const state = esc(reviewStateLabel(row))
+    const due = isDue(row) ? "Repaso disponible" : "Programado"
     const nextReview = row.nextReviewAt ? new Date(row.nextReviewAt).toLocaleDateString("es-ES") : "—"
     const created = row.createdAt ? new Date(row.createdAt).toLocaleDateString("es-ES") : "—"
+    const englishCovered = hideMode === "english" ? "is-covered" : ""
+    const spanishCovered = hideMode === "spanish" ? "is-covered" : ""
+    const englishText = hideMode === "english" ? "▰▰▰▰▰▰" : chunk
+    const spanishText = hideMode === "spanish" ? "▰▰▰▰▰▰" : spanish
 
     return `
         <article class="chunk-card" data-chunk-id="${id}">
-            <div class="chunk-card-head">
-                <span class="chunk-badge">🧩 Chunk</span>
-                <span class="chunk-review-state">${esc(state)}</span>
-            </div>
-            <div class="chunk-fields">
-                <button type="button" class="chunk-field chunk-hideable ${hideMode === "english" ? "is-covered" : ""}" data-field="english" data-play="${chunk}" data-lang="en">
-                    <span class="chunk-label">Inglés</span>
-                    <strong class="chunk-value">${hideMode === "english" ? "▰▰▰▰▰▰" : chunk}</strong>
-                    <span class="chunk-audio" aria-hidden="true">🔊</span>
-                </button>
-                <button type="button" class="chunk-field chunk-hideable ${hideMode === "spanish" ? "is-covered" : ""}" data-field="spanish" data-play="${spanish}" data-lang="es">
-                    <span class="chunk-label">Español</span>
-                    <strong class="chunk-value">${hideMode === "spanish" ? "▰▰▰▰▰▰" : spanish}</strong>
-                </button>
-            </div>
-            <div class="chunk-example">
-                <p><span class="chunk-label">Ejemplo en inglés</span><span>${exampleEn || "—"}</span>
-                    ${exampleEn ? `<button type="button" class="chunk-audio-button" data-play="${exampleEn}" data-lang="en" aria-label="Escuchar ejemplo en inglés">🔊</button>` : ""}</p>
-                <p><span class="chunk-label">Traducción</span><span>${exampleEs || "—"}</span></p>
-            </div>
-            ${notes ? `<p class="chunk-notes">${notes}</p>` : ""}
-            <div class="chunk-meta">Creado ${created} · ${esc(due)} · ${nextReview}</div>
-            <div class="chunk-recall">
-                <label>Práctica mental<input type="text" class="chunk-recall-input" placeholder="Tapa y escribe tu traducción; luego revela" autocomplete="off"></label>
-                <div class="chunk-actions">
-                    <button type="button" class="button secondary" data-action="reveal">Revelar</button>
-                    <button type="button" class="button secondary" data-action="play-chunk" data-play="${chunk}" data-lang="en">🔊 Chunk</button>
-                    ${exampleEn ? `<button type="button" class="button secondary" data-action="play-example" data-play="${exampleEn}" data-lang="en">🔊 Ejemplo</button>` : ""}
+            <div class="chunk-card-main">
+                <div class="chunk-pair">
+                    <button type="button" class="chunk-side chunk-hideable ${englishCovered}" data-field="english" data-play="${chunk}" data-lang="en" aria-label="Inglés; reproducir y revelar">
+                        <span class="chunk-label">Inglés</span>
+                        <strong class="chunk-value">${englishText}</strong>
+                        <span class="chunk-audio" aria-hidden="true">🔊</span>
+                    </button>
+                    <button type="button" class="chunk-side chunk-hideable ${spanishCovered}" data-field="spanish" data-play="${spanish}" data-lang="es" aria-label="Español; reproducir y revelar">
+                        <span class="chunk-label">Español</span>
+                        <strong class="chunk-value">${spanishText}</strong>
+                        <span class="chunk-audio" aria-hidden="true">🔊</span>
+                    </button>
+                </div>
+                <div class="chunk-meta-row">
+                    <span class="chunk-review-state">${state}</span>
+                    <span class="chunk-meta-pill ${isDue(row) ? "is-due" : ""}">${due}</span>
+                    <span class="chunk-meta">Repaso ${nextReview}</span>
+                    <span class="chunk-meta">Creado ${created}</span>
+                    ${source ? `<span class="chunk-meta">${source}</span>` : ""}
                 </div>
             </div>
-            <div class="chunk-review-actions" aria-label="Repaso activo">
-                <button type="button" data-grade="again">No me acordé</button>
-                <button type="button" data-grade="hard">Difícil</button>
-                <button type="button" data-grade="good">Bien</button>
-                <button type="button" data-grade="easy">Fácil</button>
+
+            <div class="chunk-toolbar" aria-label="Acciones del chunk">
+                <button type="button" class="chunk-button" data-action="reveal">👁 Revelar</button>
+                <button type="button" class="chunk-button" data-action="play-chunk" data-play="${chunk}" data-lang="en">🔊 Chunk</button>
+                ${exampleEn ? `<button type="button" class="chunk-button" data-action="play-example" data-play="${exampleEn}" data-lang="en">🔊 Ejemplo</button>` : ""}
+                <button type="button" class="chunk-button" data-action="edit">✏️ Editar</button>
+                <button type="button" class="chunk-button chunk-danger" data-action="delete">🗑 Borrar</button>
             </div>
-            <div class="chunk-card-footer">
-                <button type="button" class="button secondary" data-action="edit">Editar</button>
-                <button type="button" class="button secondary" data-action="delete">Borrar</button>
-            </div>
+
+            <details class="chunk-extra">
+                <summary>Ejemplo, notas y repaso activo</summary>
+                <div class="chunk-extra-body">
+                    <div class="chunk-example">
+                        <p class="chunk-example-row"><span class="chunk-label">Ejemplo EN</span><span>${exampleEn || "—"}</span></p>
+                        <p class="chunk-example-row"><span class="chunk-label">Traducción</span><span>${exampleEs || "—"}</span></p>
+                        ${exampleEn ? `<button type="button" class="chunk-audio-button" data-play="${exampleEn}" data-lang="en" aria-label="Escuchar ejemplo en inglés">🔊 Escuchar ejemplo</button>` : ""}
+                    </div>
+                    ${notes ? `<p class="chunk-notes">${notes}</p>` : ""}
+                    <div class="chunk-recall">
+                        <label class="chunk-recall-label">Práctica mental
+                            <input type="text" class="chunk-recall-input" placeholder="Tapa un lado, escribe tu traducción y revela" autocomplete="off">
+                        </label>
+                    </div>
+                    <div class="chunk-review-actions" aria-label="Repaso activo">
+                        <button type="button" class="chunk-grade chunk-grade-again" data-grade="again">No me acordé</button>
+                        <button type="button" class="chunk-grade" data-grade="hard">Difícil</button>
+                        <button type="button" class="chunk-grade chunk-grade-good" data-grade="good">Bien</button>
+                        <button type="button" class="chunk-grade chunk-grade-easy" data-grade="easy">Fácil</button>
+                    </div>
+                </div>
+            </details>
         </article>
     `
 }
