@@ -305,11 +305,11 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
             </div>
 
             <div class="chunk-toolbar" aria-label="Acciones del chunk">
-                <button type="button" class="chunk-button" data-action="reveal">👁 Revelar</button>
-                <button type="button" class="chunk-button" data-action="play-chunk" data-play="${chunk}" data-lang="en">🔊 Chunk</button>
-                ${exampleEn ? `<button type="button" class="chunk-button" data-action="play-example" data-play="${exampleEn}" data-lang="en">🔊 Ejemplo</button>` : ""}
-                <button type="button" class="chunk-button" data-action="edit">✏️ Editar</button>
-                <button type="button" class="chunk-button chunk-danger" data-action="delete">🗑 Borrar</button>
+                <button type="button" class="chunk-icon-button chunk-reveal-button" data-action="reveal" title="Revelar" aria-label="Revelar">👁</button>
+                <button type="button" class="chunk-icon-button" data-action="play-chunk" data-play="${chunk}" data-lang="en" title="Escuchar chunk" aria-label="Escuchar chunk">🔊</button>
+                ${exampleEn ? `<button type="button" class="chunk-icon-button" data-action="play-example" data-play="${exampleEn}" data-lang="en" title="Escuchar ejemplo" aria-label="Escuchar ejemplo">🎧</button>` : ""}
+                <button type="button" class="chunk-icon-button" data-action="edit" title="Editar" aria-label="Editar">✏️</button>
+                <button type="button" class="chunk-icon-button chunk-danger" data-action="delete" title="Borrar" aria-label="Borrar">🗑</button>
             </div>
 
             <details class="chunk-extra">
@@ -318,7 +318,7 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
                     <div class="chunk-example">
                         <p class="chunk-example-row"><span class="chunk-label">Ejemplo EN</span><span>${exampleEn || "—"}</span></p>
                         <p class="chunk-example-row"><span class="chunk-label">Traducción</span><span>${exampleEs || "—"}</span></p>
-                        ${exampleEn ? `<button type="button" class="chunk-audio-button" data-play="${exampleEn}" data-lang="en" aria-label="Escuchar ejemplo en inglés">🔊 Escuchar ejemplo</button>` : ""}
+                        ${exampleEn ? `<button type="button" class="chunk-audio-button" data-play="${exampleEn}" data-lang="en" aria-label="Escuchar ejemplo en inglés" title="Escuchar ejemplo">🔊</button>` : ""}
                     </div>
                     ${notes ? `<p class="chunk-notes">${notes}</p>` : ""}
                     <div class="chunk-recall">
@@ -327,10 +327,10 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
                         </label>
                     </div>
                     <div class="chunk-review-actions" aria-label="Repaso activo">
-                        <button type="button" class="chunk-grade chunk-grade-again" data-grade="again">No me acordé</button>
-                        <button type="button" class="chunk-grade" data-grade="hard">Difícil</button>
-                        <button type="button" class="chunk-grade chunk-grade-good" data-grade="good">Bien</button>
-                        <button type="button" class="chunk-grade chunk-grade-easy" data-grade="easy">Fácil</button>
+                        <button type="button" class="chunk-grade chunk-grade-again" data-grade="again" title="No me acordé" aria-label="No me acordé">✖</button>
+                        <button type="button" class="chunk-grade" data-grade="hard" title="Difícil" aria-label="Difícil">➖</button>
+                        <button type="button" class="chunk-grade chunk-grade-good" data-grade="good" title="Bien" aria-label="Bien">✓</button>
+                        <button type="button" class="chunk-grade chunk-grade-easy" data-grade="easy" title="Fácil" aria-label="Fácil">⏫</button>
                     </div>
                 </div>
             </details>

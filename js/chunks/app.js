@@ -49,7 +49,7 @@ function renderChunks() {
     if (count) count.textContent = `${rows.length} ${rows.length === 1 ? "chunk" : "chunks"}`
     host.innerHTML = rows.length
         ? rows.map(row => renderChunkCard(row, hideMode)).join("")
-        : `<div class="chunk-empty"><p>No hay chunks todavía.</p><button type="button" class="button primary" data-action="open-form">➕ Agregar chunk</button></div>`
+        : `<div class="chunk-empty"><p>No hay chunks todavía.</p><button type="button" class="chunk-icon-button chunk-add-button" data-action="open-form" title="Agregar chunk" aria-label="Agregar chunk" onclick="window.openChunkForm?.()">➕</button></div>`
 }
 
 function speak(text, lang) {
@@ -79,10 +79,13 @@ export function initializeChunksApp() {
     })
     byId("chunks-search-input")?.addEventListener("input", renderChunks)
     byId("cancel-chunk-edit")?.addEventListener("click", resetChunkForm)
-    byId("chunk-form-add")?.addEventListener("click", () => {
+    // Abrimos el formulario sin perder estado.
+    window.openChunkForm = () => {
         const details = byId("chunk-form-details")
         if (details) details.open = true
-    })
+        byId("chunk-form")?.elements?.chunk?.focus?.()
+    }
+    byId("chunk-form-add")?.addEventListener("click", () => window.openChunkForm?.())
 
     byId("chunk-form")?.addEventListener("submit", async event => {
         event.preventDefault()
@@ -158,6 +161,8 @@ export function initializeChunksApp() {
         }
         if (target.dataset.action === "play-chunk" || target.dataset.action === "play-example") return
         if (target.dataset.action === "reveal") {
+            event.preventDefault()
+            event.stopPropagation()
             target.closest(".chunk-card")?.querySelectorAll(".chunk-hideable").forEach(el => el.classList.remove("is-covered"))
             return
         }
