@@ -214,6 +214,50 @@ export async function completeSentenceEntry(input, { pattern = "" } = {}) {
     })
 }
 
+const CHUNK_COMPLETION_INSTRUCTIONS = `Eres un profesor bilingüe de inglés y español. El usuario quiere aprender un "chunk" (expresión fija, frase hecha, colocación o bloque de vocabulario). La entrada puede estar en inglés o español, tener errores o estar incompleta. Devuelve SOLO un objeto JSON válido, sin markdown, con esta forma exacta:
+{"chunk":"expresión final en inglés","spanish":"traducción natural al español","example_en":"ejemplo natural en inglés que use el chunk","example_es":"traducción al español del ejemplo"}
+Reglas:
+- "chunk": el chunk en inglés, natural y correcto. Si el usuario lo dio en español, tradúcelo a inglés. Si lo dio en inglés, corrígelo sin cambiar la intención. Si es una idea, conviértela en un chunk reutilizable.
+- "spanish": traducción natural al español del chunk, no explicación larga.
+- "example_en": una frase corta en inglés que use el chunk, no vacía.
+- "example_es": traducción al español de "example_en", no vacía.
+- No añadas información que el usuario no haya indicado ni dejes campos vacíos.
+- Conserva lo que el usuario ya haya escrito si es correcto; solo completa lo que falta.`
+
+/* Completa una ficha de chunk: expresión + traducción + ejemplo + traducción. */
+export async function completeChunkEntry(input, { spanish = "", exampleEn = "", exampleEs = "" } = {}) {
+    const text = String(input || "").trim()
+    if (!text) throw new Error("Escribe el chunk o una idea en español o inglés.")
+
+    const userContent = [
+        `Chunk o idea del usuario: ${text}`,
+        spanish ? `Traducción ya escrita: ${spanish}` : "",
+        exampleEn ? `Ejemplo en inglés ya escrito: ${exampleEn}` : "",
+        exampleEs ? `Traducción del ejemplo ya escrita: ${exampleEs}` : ""
+    ].filter(Boolean).join("\n")
+
+    return runAIRequest({
+        input: userContent,
+        instructions: CHUNK_COMPLETION_INSTRUCTIONS,
+        parse: parseChunkCompletion,
+        maxTokens: 600,
+        statusMessage: "Solicitando a la IA… completando el chunk, la traducción y el ejemplo.",
+        failureLabel: "No se pudo completar el chunk."
+    })
+}
+
+function parseChunkCompletion(content) {
+    const result = parseAIJson(content)
+    if (!result || typeof result !== "object" || Array.isArray(result)) return null
+    const text = value => typeof value === "string" ? value.trim() : ""
+    const chunk = text(result.chunk ?? result.english ?? result.phrase)
+    const spanish = text(result.spanish ?? result.translation ?? result.spanish_translation)
+    const exampleEn = text(result.example_en ?? result.exampleEn ?? result.example_english)
+    const exampleEs = text(result.example_es ?? result.exampleEs ?? result.example_spanish)
+    if (!chunk || !spanish || !exampleEn || !exampleEs) return null
+    return { chunk, spanish, exampleEn, exampleEs }
+}
+
 function parseRecommendation(content) {
     const result = parseAIJson(content)
     if (!result || typeof result !== "object" || Array.isArray(result)) return null

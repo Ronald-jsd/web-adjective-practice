@@ -32,6 +32,7 @@ import { createQuestionPracticeCategory, QUESTION_PRACTICE_CATEGORY_ID } from ".
 import { CUSTOM_ITEM_COLUMNS, PRACTICE_VERB_COLUMNS } from "./supabase-columns.js";
 import { isOnline } from "./offline/sync.js";
 import { readSortChoice, bindSortSelect, sortByChoice, textAsc, textDesc, dateDesc, numberAsc, numberDesc, combineComparators } from "./sorting.js";
+import { createChunksPracticeCategory } from "./chunks/store.js";
 
 const PROGRESS_STORAGE_KEY = "vocabulary_practice_progress_v1";
 const CATEGORY_SELECTION_STORAGE_KEY = "practice_selected_categories_v1";
@@ -1246,6 +1247,15 @@ async function initializePractice(categories = [], options = {}) {
     } catch (error) {
         console.error("No se pudo preparar la categoría de preguntas para practicar:", error);
         showToast(`No se pudo preparar la categoría de preguntas. ${error.message || ""}`, "warning");
+    }
+
+    // Chunks guardados también son categoría propia en Practicar y Listening.
+    practiceCategories = practiceCategories.filter(category => String(category.id) !== "chunks");
+    try {
+        const chunksCategory = createChunksPracticeCategory();
+        if (chunksCategory) practiceCategories = [...practiceCategories, chunksCategory];
+    } catch (error) {
+        console.warn("No se pudo preparar la categoría de Chunks para practicar:", error);
     }
 
     practiceItems = getPracticeItems(practiceCategories);

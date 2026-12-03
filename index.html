@@ -82,6 +82,7 @@
                 🤖 Consultar IA
             </button>
             <button class="nav-tab" data-section="mysentences" onclick="switchSection('mysentences', this)">💬 Mi aprendizaje</button>
+            <button class="nav-tab" data-section="chunks" onclick="switchSection('chunks', this)">🧩 Chunks</button>
         </div>
 
         <div id="adjectives-section" class="section active">
@@ -761,6 +762,56 @@
             </div>
         </div>
 
+        <div id="chunks-section" class="section">
+            <section class="chunk-shell">
+                <div class="section-heading">
+                    <div><p class="eyebrow">EXPRESIONES COMPLETAS</p><h2>Chunks</h2><p class="muted">Guarda chunks con traducción, ejemplo y reproducción. Tapa inglés o español y practica en tu mente; luego revela y califica tu recuerdo.</p></div>
+                    <button id="chunk-form-add" class="button primary" type="button">➕ Agregar chunk</button>
+                </div>
+
+                <details id="chunk-form-details" class="chunk-form-details">
+                    <summary>Agregar / editar chunk</summary>
+                    <form id="chunk-form" class="chunk-form">
+                        <input type="hidden" name="id">
+                        <label>Chunk en inglés <span class="required">Obligatorio</span>
+                            <span class="translation-row"><input name="chunk" type="text" required maxlength="300" placeholder="e.g. take care of" autocomplete="off">
+                            <button class="button secondary" id="chunk-ai-button" type="button">✨ Completar con IA</button></span>
+                            <small id="chunk-ai-status" class="field-hint">La IA puede rellenar traducción y ejemplo si no los escribes.</small>
+                        </label>
+                        <label>Traducción al español <span class="required">Obligatorio</span><input name="spanish" type="text" required maxlength="500" placeholder="cuidar / encargarse de"></label>
+                        <div class="form-grid">
+                            <label>Ejemplo en inglés <span class="optional">Opcional</span><textarea name="exampleEn" rows="2" maxlength="1000" placeholder="Could you take care of my dog?"></textarea></label>
+                            <label>Traducción del ejemplo <span class="optional">Opcional</span><textarea name="exampleEs" rows="2" maxlength="1000" placeholder="¿Podrías cuidar a mi perro?"></textarea></label>
+                        </div>
+                        <label>Notas <span class="optional">Opcional</span><textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+                        <label>Fuente <span class="optional">Opcional</span><input name="source" type="text" maxlength="300" placeholder="podcast, libro, clase…"></label>
+                        <div class="form-actions"><button class="button primary" type="submit">Guardar chunk</button><button class="button secondary hidden" id="cancel-chunk-edit" type="button">Cancelar edición</button></div>
+                    </form>
+                </details>
+
+                <section class="chunk-panel">
+                    <div class="chunk-controls">
+                        <label>Tapar<select id="chunk-hide-mode"><option value="english">Inglés</option><option value="spanish">Español</option></select></label>
+                        <label>Ordenar<select id="chunks-sort">
+                            <option value="newest">Más recientes</option>
+                            <option value="oldest">Más antiguas</option>
+                            <option value="updated">Actualizado reciente</option>
+                            <option value="word-asc">Inglés A–Z</option>
+                            <option value="word-desc">Inglés Z–A</option>
+                            <option value="spanish-asc">Español A–Z</option>
+                            <option value="spanish-desc">Español Z–A</option>
+                            <option value="next-review">Próximo repaso</option>
+                            <option value="due">Solo repaso disponible</option>
+                            <option value="memory">Estado de memoria</option>
+                        </select></label>
+                        <label>Buscar<input id="chunks-search-input" type="search" placeholder="Buscar chunk, traducción, ejemplo…" autocomplete="off"></label>
+                        <span id="chunks-count" class="chunk-count">0 chunks</span>
+                    </div>
+                    <div id="chunks-list" class="chunks-list"></div>
+                </section>
+            </section>
+        </div>
+
         <div id="mysentences-section" class="section">
             <div class="mysentences-shell">
                 <div id="sentences-loading-indicator" class="ui-loading hidden" role="status" aria-live="polite"></div>
@@ -1118,6 +1169,9 @@
             }
             if (section === "mysentences" && window.initializeMySentences) {
                 window.initializeMySentences();
+            }
+            if (section === "chunks" && window.initializeChunks) {
+                window.initializeChunks();
             }
 
         }

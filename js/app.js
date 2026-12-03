@@ -353,6 +353,32 @@ async function initApp() {
 let mySentencesInitialized = false;
 let mySentencesFailed = false;
 let mySentencesModulePromise = null;
+let chunksInitialized = false;
+
+window.initializeChunks = async function () {
+    if (chunksInitialized) {
+        const { renderChunks } = await import("./chunks/app.js");
+        renderChunks();
+        return;
+    }
+    chunksInitialized = true;
+    try {
+        const { initializeChunksApp } = await import("./chunks/app.js");
+        initializeChunksApp();
+    } catch (error) {
+        chunksInitialized = false;
+        console.error("No se pudo abrir Chunks", error);
+    }
+};
+
+window.addEventListener("chunks-changed", () => {
+    window.refreshPracticeCategories?.({
+        refreshVerbs: false,
+        refreshAIQueries: false,
+        refreshNotion: false,
+        skipProgressSync: true
+    })?.catch?.(error => console.warn("No se pudo actualizar Practicar con Chunks:", error));
+});
 
 function preloadMySentencesModule() {
     if (!mySentencesModulePromise) {

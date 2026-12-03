@@ -6,7 +6,7 @@
  *  - Supabase, IA y Notion: siempre red (nunca se cachean datos privados).
  * Sube VERSION cuando cambies archivos para forzar la actualización.
  */
-const VERSION = "v1.10.24";
+const VERSION = "v1.10.25";
 const SHELL_CACHE = `vg-shell-${VERSION}`;
 const RUNTIME_CACHE = `vg-runtime-${VERSION}`;
 
@@ -29,6 +29,8 @@ const CORE_ASSETS = [
     "./icons/apple-touch-icon.png",
     "./js/app.js",
     "./js/theme.js",
+    "./js/chunks/store.js",
+    "./js/chunks/app.js",
     "./js/config.js",
     "./js/adjective-derived.js",
     "./data/adjectives-verified.json",
