@@ -389,7 +389,7 @@ a:hover {
 /* Favoritos más amarillos; resto de acentos usa la marca. */
 .is-favorite,
 .favorite-toggle.is-favorite {
-    color: #111827 !important;
+    color: #92400e !important;
     border-color: #eab308 !important;
     background-color: #facc15 !important;
 }
@@ -2055,7 +2055,7 @@ html[data-theme="dark"] body .favorite-toggle {
 
 html[data-theme="dark"] body .favorite-toggle.is-favorite,
 html[data-theme="dark"] body .is-favorite {
-    color: #111827 !important;
+    color: #92400e !important;
     border-color: #eab308 !important;
     background: #facc15 !important;
     box-shadow: none !important;
