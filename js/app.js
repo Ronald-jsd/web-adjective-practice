@@ -364,7 +364,7 @@ window.initializeChunks = async function () {
     chunksInitialized = true;
     try {
         const { initializeChunksApp } = await import("./chunks/app.js");
-        initializeChunksApp();
+        await initializeChunksApp();
     } catch (error) {
         chunksInitialized = false;
         console.error("No se pudo abrir Chunks", error);

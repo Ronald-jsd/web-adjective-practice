@@ -1,6 +1,6 @@
 import { playAudioEnhanced } from "../audio.js"
 import {
-    listChunks, addChunk, updateChunk, deleteChunk, gradeChunk,
+    listChunks, addChunk, updateChunk, deleteChunk, gradeChunk, loadChunksFromRemote,
     getHideMode, setHideMode, getSortChoice, setSortChoice,
     sortChunks, filterChunks, renderChunkCard
 } from "./store.js"
@@ -57,7 +57,7 @@ function speak(text, lang) {
     playAudioEnhanced(text, lang === "es" ? "es" : "en")
 }
 
-export function initializeChunksApp() {
+export async function initializeChunksApp() {
     if (initialized) {
         renderChunks()
         return
@@ -112,8 +112,8 @@ export function initializeChunksApp() {
 
         // AI solo rellena vacíos si el usuario pulsa el botón; no inventa datos guardados silenciosamente.
         const id = form.elements.id.value
-        if (id) updateChunk(id, payload)
-        else addChunk(payload)
+        if (id) await updateChunk(id, payload)
+        else await addChunk(payload)
         resetChunkForm()
         renderChunks()
     })
@@ -152,7 +152,7 @@ export function initializeChunksApp() {
         }
     })
 
-    byId("chunks-list")?.addEventListener("click", event => {
+    byId("chunks-list")?.addEventListener("click", async event => {
         const target = event.target.closest("button")
         if (!target) return
         const card = target.closest(".chunk-card")
@@ -177,15 +177,16 @@ export function initializeChunksApp() {
         if (target.dataset.action === "delete" && id) {
             const row = listChunks().find(item => String(item.id) === String(id))
             if (window.confirm(`¿Borrar el chunk "${row?.chunk || ""}"? Esta acción no se puede deshacer.`)) {
-                deleteChunk(id)
+                await deleteChunk(id)
                 renderChunks()
             }
         }
     })
 
     // El ocultar se controla solo con el botón general; no al hacer clic en palabras.
-    renderChunks()
     window.addEventListener("chunks-changed", renderChunks)
+    await loadChunksFromRemote()
+    renderChunks()
 }
 
 export { renderChunks }

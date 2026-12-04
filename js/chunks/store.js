@@ -1,6 +1,16 @@
 /* Chunks personales: local-first, sin tocar frases/vocabulario existentes. */
 import { scheduleReview, isDue, reviewStateLabel } from "../sentences/scheduler.js"
 import { generateUuid } from "../offline/ids.js"
+import { store } from "../config.js"
+import { supabase } from "../app.js"
+import { queueChange } from "../offline/sync.js"
+import {
+    cacheRow,
+    cacheRowsPreservingPending,
+    readCachedRows,
+    removeCachedRow,
+    TABLES
+} from "../offline/cache.js"
 
 const STORAGE_KEY = "pl-chunks"
 const SORT_KEY = "pl-sort:chunks"
@@ -83,7 +93,88 @@ function persistChunks(rows) {
     return clean
 }
 
-export function addChunk(fields) {
+/* `user_chunks` en Supabase + espejo local. Sin conexión se sigue guardando
+   local-first y `queueChange` sincroniza al volver. No borra nada salvo borrado explícito. */
+function chunkToDb(row) {
+    const clean = normalizeChunk(row)
+    return {
+        id: clean.id,
+        user_id: store.currentUser?.id || row.user_id || null,
+        chunk: clean.chunk,
+        spanish: clean.spanish,
+        example_en: clean.exampleEn,
+        example_es: clean.exampleEs,
+        notes: clean.notes,
+        source: clean.source,
+        tags: clean.tags,
+        memory_state: clean.memoryState,
+        interval_days: clean.intervalDays,
+        ease_factor: clean.easeFactor,
+        repetitions: clean.repetitions,
+        lapses: clean.lapses,
+        learning_step: clean.learningStep,
+        last_grade: clean.lastGrade,
+        next_review_at: clean.nextReviewAt,
+        total_attempts: clean.totalAttempts,
+        total_failures: clean.totalFailures,
+        consecutive_successes: clean.consecutiveSuccesses,
+        last_reviewed_at: clean.lastReviewedAt,
+        created_at: clean.createdAt,
+        updated_at: clean.updatedAt
+    }
+}
+
+async function syncChunk(row) {
+    const userId = store.currentUser?.id
+    if (!userId || !row) return
+    const payload = chunkToDb({ ...row, user_id: userId })
+    try {
+        await cacheRow(TABLES.chunks, row.id, payload)
+        await queueChange({
+            table: TABLES.chunks,
+            action: "upsert",
+            payload,
+            conflict: "id",
+            localId: row.id,
+            description: "Guardar chunk"
+        })
+    } catch (error) {
+        console.warn("Chunk guardado local; no se pudo sincronizar todavía:", error)
+    }
+}
+
+export async function loadChunksFromRemote() {
+    const userId = store.currentUser?.id
+    if (!supabase || !userId) return listChunks()
+
+    try {
+        const { data, error } = await supabase
+            .from(TABLES.chunks)
+            .select("id,user_id,chunk,spanish,example_en,example_es,notes,source,tags,memory_state,interval_days,ease_factor,repetitions,lapses,learning_step,last_grade,next_review_at,total_attempts,total_failures,consecutive_successes,last_reviewed_at,created_at,updated_at")
+            .eq("user_id", userId)
+            .order("created_at", { ascending: false })
+
+        if (error) throw error
+
+        const remote = (data || []).map(normalizeChunk)
+        const merged = await cacheRowsPreservingPending(TABLES.chunks, data || [], "id")
+        const finalRows = (merged.length ? merged : remote).map(normalizeChunk).filter(row => row.chunk && row.spanish)
+        safeWrite(STORAGE_KEY, finalRows)
+        emitChanged()
+        return finalRows
+    } catch (error) {
+        console.warn("Usando chunks locales; no se pudo leer user_chunks:", error)
+        try {
+            const cached = await readCachedRows(TABLES.chunks, row => row.user_id === userId)
+            if (cached.length) return cached.map(normalizeChunk).filter(row => row.chunk && row.spanish)
+        } catch {
+            // Sin IndexedDB queda localStorage.
+        }
+        return listChunks()
+    }
+}
+
+export async function addChunk(fields) {
     const timestamp = nowIso()
     const row = normalizeChunk({
         ...fields,
@@ -101,23 +192,41 @@ export function addChunk(fields) {
         updatedAt: timestamp
     })
     persistChunks([...listChunks(), row])
+    await syncChunk(row)
     return row
 }
 
-export function updateChunk(id, fields) {
+export async function updateChunk(id, fields) {
     const rows = listChunks()
     const index = rows.findIndex(row => String(row.id) === String(id))
     if (index === -1) return null
     rows[index] = normalizeChunk({ ...rows[index], ...fields, id, updatedAt: nowIso() })
     persistChunks(rows)
+    await syncChunk(rows[index])
     return rows[index]
 }
 
-export function deleteChunk(id) {
-    persistChunks(listChunks().filter(row => String(row.id) !== String(id)))
+export async function deleteChunk(id) {
+    const rows = listChunks()
+    const removed = rows.find(row => String(row.id) === String(id))
+    persistChunks(rows.filter(row => String(row.id) !== String(id)))
+    const userId = store.currentUser?.id
+    if (!userId) return
+    try {
+        await removeCachedRow(TABLES.chunks, id)
+        await queueChange({
+            table: TABLES.chunks,
+            action: "delete",
+            match: { id, user_id: userId },
+            localId: id,
+            description: removed?.chunk ? `Borrar chunk ${removed.chunk}` : "Borrar chunk"
+        })
+    } catch (error) {
+        console.warn("Chunk borrado local; no se pudo sincronizar todavía:", error)
+    }
 }
 
-export function gradeChunk(id, grade) {
+export async function gradeChunk(id, grade) {
     const rows = listChunks()
     const index = rows.findIndex(row => String(row.id) === String(id))
     if (index === -1) return null
@@ -144,6 +253,7 @@ export function gradeChunk(id, grade) {
         lastReviewedAt: scheduled.lastReviewedAt
     })
     persistChunks(rows)
+    await syncChunk(rows[index])
     return rows[index]
 }
 
@@ -313,3 +423,4 @@ export function renderChunkCard(row, hideMode = getHideMode()) {
         </article>
     `
 }
+

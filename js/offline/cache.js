@@ -183,5 +183,6 @@ export const TABLES = {
     transcriptCache: "user_transcript_cache",
     aiCache: "user_ai_cache",
     notionPages: "user_notion_pages",
-    wordGroups: "user_word_groups"
+    wordGroups: "user_word_groups",
+    chunks: "user_chunks"
 };
