@@ -191,7 +191,8 @@ async function loadUserWordStatus(options = {}) {
     }
 
     store.wordStatusMap.clear()
-    store.favoriteSet.clear()
+    // Los favoritos se cargan por separado en `loadUserFavorites`.
+    // No se limpia `favoriteSet` aquí para no borrarlos por carrera.
 
     const validItems = (rows || []).filter(item =>
         item && item.item_id !== null &&

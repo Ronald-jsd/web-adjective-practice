@@ -106,6 +106,7 @@ export function showFavoriteAdjectives() {
         ;(cat.subcategories || []).forEach(sub => {
             ;(sub.items || []).forEach(item => {
                 if (!store.favoriteSet.has(getFavoriteKey('adjective', item[5]))) return
+                if (String(item?.[5] ?? '').startsWith('custom_')) return
                 results.push({
                     category: cat.title,
                     categoryId: cat.id,
@@ -125,7 +126,7 @@ export function showFavoriteAdjectives() {
     })
 
     ;(store.userCustomItems || []).forEach(customItem => {
-        if (!store.favoriteSet.has(getFavoriteKey('adjective', customItem.id))) return
+        if (!store.favoriteSet.has(getFavoriteKey('adjective', `custom_${customItem.id}`))) return
         results.push({
             category: customItem.category || '📝 Mis Expresiones',
             categoryId: null,
