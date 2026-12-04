@@ -386,9 +386,14 @@ a:hover {
     color: var(--pl-primary);
 }
 
-/* Favoritos y acentos pequeÃ±os usan la misma marca. */
+/* Favoritos mÃ¡s amarillos; resto de acentos usa la marca. */
 .is-favorite,
-.favorite-toggle.is-favorite,
+.favorite-toggle.is-favorite {
+    color: #eab308 !important;
+    border-color: #facc15 !important;
+    background-color: #fef08a !important;
+}
+
 .tab.active,
 .nav-tab.active {
     color: var(--pl-primary) !important;
@@ -805,7 +810,9 @@ html[data-theme="dark"] .tab:hover {
 
 html[data-theme="dark"] .is-favorite,
 html[data-theme="dark"] .favorite-toggle.is-favorite {
-    color: var(--pl-primary-dark) !important;
+    color: #facc15 !important;
+    border-color: #eab308 !important;
+    background-color: rgba(250, 204, 21, 0.16) !important;
 }
 
 /* BotÃ³n de voz */
@@ -1061,7 +1068,7 @@ html[data-theme="dark"] #mysentences-section .notice.error {
     color: #fecaca !important;
 }
 
-/* Texto purpúrea restante. */
+/* Texto purpï¿½rea restante. */
 html[data-theme="dark"] .text-purple-600,
 html[data-theme="dark"] .text-purple-700,
 html[data-theme="dark"] .text-purple-800,
@@ -1090,7 +1097,7 @@ html[data-theme="dark"] .word-groups-word-status.error {
     color: var(--pl-danger) !important;
 }
 
-/* Paneles de diálogo y grupos. */
+/* Paneles de diï¿½logo y grupos. */
 html[data-theme="dark"] .word-groups-dialog,
 html[data-theme="dark"] .word-groups-field-dialog,
 html[data-theme="dark"] .inline-edit-dialog,
@@ -1222,7 +1229,7 @@ html[data-theme="dark"] .sh-guide-contour {
     color: var(--pl-primary-dark) !important;
 }
 
-/* Preguntas / práctica. */
+/* Preguntas / prï¿½ctica. */
 html[data-theme="dark"] #practice-section .questions-card .button.secondary,
 html[data-theme="dark"] #practice-section .questions-option,
 html[data-theme="dark"] #practice-section .questions-token,
@@ -1276,11 +1283,11 @@ html[data-theme="dark"] .shadowing-library-card {
 }
 
 /* ======================================================================
- * Práctica + Consultar IA + Mi aprendizaje en oscuro: sin claros ni
+ * Prï¿½ctica + Consultar IA + Mi aprendizaje en oscuro: sin claros ni
  * inset-white, y texto siempre contrastado. (CSS only; no cambia datos.)
  * ====================================================================== */
 
-/* Práctica */
+/* Prï¿½ctica */
 html[data-theme="dark"] #practice-section .practice-controls,
 html[data-theme="dark"] #practice-section .practice-prompt,
 html[data-theme="dark"] #practice-section .practice-card,
@@ -1340,7 +1347,7 @@ html[data-theme="dark"] #practice-section .practice-pane-tab:hover {
     background: var(--pl-surface-soft) !important;
 }
 
-/* Práctica: títulos, kickers y etiquetas oscuros -> claros */
+/* Prï¿½ctica: tï¿½tulos, kickers y etiquetas oscuros -> claros */
 html[data-theme="dark"] #practice-section .practice-eyebrow,
 html[data-theme="dark"] #practice-section .practice-heading h2,
 html[data-theme="dark"] #practice-section .practice-prompt h2,
@@ -1397,7 +1404,7 @@ html[data-theme="dark"] #practice-section details.cursor-pointer p {
     border-color: var(--pl-line) !important;
 }
 
-/* Sombras de práctica: quitar inset blanco y claros */
+/* Sombras de prï¿½ctica: quitar inset blanco y claros */
 html[data-theme="dark"] #practice-section .practice-pane-tab.active,
 html[data-theme="dark"] #practice-section .practice-prompt,
 html[data-theme="dark"] #practice-section .practice-listen-button,
@@ -1505,7 +1512,7 @@ html[data-theme="dark"] .practice-prompt {
     color-scheme: dark;
 }
 
-/* Residuos detectados en auditoría oscura */
+/* Residuos detectados en auditorï¿½a oscura */
 html[data-theme="dark"] #practice-section .practice-heading h2,
 html[data-theme="dark"] #practice-section .practice-heading h2 span,
 html[data-theme="dark"] #practice-section .practice-heading h2 span.listening,
@@ -1594,7 +1601,7 @@ html[data-theme="dark"] body *:not(img):not(svg):not(canvas):not(iframe) {
     text-shadow: none !important;
 }
 
-/* Bordes claros hardcoded -> línea oscura. */
+/* Bordes claros hardcoded -> lï¿½nea oscura. */
 html[data-theme="dark"] body * {
     border-top-color: var(--pl-line) !important;
     border-right-color: var(--pl-line) !important;
@@ -1637,7 +1644,7 @@ html[data-theme="dark"] body table {
     box-shadow: var(--pl-shadow) !important;
 }
 
-/* Botones de acción sin recuperar borde claro. */
+/* Botones de acciï¿½n sin recuperar borde claro. */
 html[data-theme="dark"] body .button.primary,
 html[data-theme="dark"] body #practice-submit,
 html[data-theme="dark"] body .practice-listen-button,
@@ -1697,7 +1704,7 @@ html[data-theme="dark"] body table tr:hover td.adjective-word-col {
     background-color: var(--pl-surface-soft) !important;
 }
 
-/* Práctica: paneles y sub-cards siempre oscuros. */
+/* Prï¿½ctica: paneles y sub-cards siempre oscuros. */
 html[data-theme="dark"] body #practice-section .practice-controls,
 html[data-theme="dark"] body #practice-section .practice-prompt,
 html[data-theme="dark"] body #practice-section .practice-card,
@@ -2037,4 +2044,19 @@ html[data-theme="dark"] body #mysentences-section .skill-growing .skill-badge {
 html[data-theme="dark"] body #mysentences-section .skill-progress-track > span,
 html[data-theme="dark"] body #mysentences-section .skill-progress-bar {
     background: var(--pl-primary) !important;
+}
+
+html[data-theme="dark"] body .favorite-toggle {
+    background: var(--pl-surface) !important;
+    border-color: var(--pl-line-strong) !important;
+    color: var(--pl-muted) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .favorite-toggle.is-favorite,
+html[data-theme="dark"] body .is-favorite {
+    color: #facc15 !important;
+    border-color: #eab308 !important;
+    background: rgba(250, 204, 21, 0.16) !important;
+    box-shadow: none !important;
 }

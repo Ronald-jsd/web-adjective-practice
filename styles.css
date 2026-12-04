@@ -798,9 +798,9 @@
 
     .favorite-toggle:hover:not(:disabled),
     .favorite-toggle.is-favorite {
-        background: #fff4cf;
-        border-color: #e9c75a;
-        color: #b7791f;
+        background: #fef08a;
+        border-color: #facc15;
+        color: #eab308;
     }
 
     .favorite-toggle:focus-visible {
@@ -2245,3 +2245,11 @@
 #chunks-section .chunk-example-row.chunk-hideable.is-covered .chunk-example-value{color:transparent;background:var(--pl-surface-soft,#f1f5f9);border-radius:5px;min-width:70px;text-shadow:none;user-select:none}
 #chunks-section .chunk-side.chunk-hideable.is-covered .chunk-value{color:transparent;background:var(--pl-surface-soft,#f1f5f9);border-radius:5px;min-width:70px;text-shadow:none;user-select:none}
 #chunks-section .chunk-hideable.is-covered::after{content:"escondido";font-size:9px;color:var(--pl-muted,#64748b)}
+
+/* Una sola X: la propia app, no la nativa del type=search. */
+#global-search::-webkit-search-cancel-button,
+#global-search::-webkit-search-decoration,
+#global-search::-webkit-search-results-button,
+#global-search::-webkit-search-results-decoration{display:none;-webkit-appearance:none}
+#global-search{padding-right:44px}
+#clear-search{appearance:none;border:0;background:transparent;cursor:pointer;right:12px}

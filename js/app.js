@@ -116,6 +116,11 @@ function setupEventListeners() {
     const adjectiveGlobalFavoriteFilter = document.getElementById("adjective-global-favorite-filter");
     const adjectiveFilters = [adjectiveGlobalFavoriteFilter, adjectiveFavoriteFilter].filter(Boolean);
 
+    // La búsqueda de adjetivos nunca debe arrancar con autorrelleno (p. ej. correo).
+    if (searchInput) searchInput.value = "";
+    if (clearBtn) clearBtn.classList.add("hidden");
+    if (store.lastSearchQuery !== undefined) store.lastSearchQuery = "";
+
     const setAdjectiveFavoriteFilter = (value, source) => {
         if (value === "favorites" && !store.currentUser) {
             showToast("Inicia sesión para ver tus favoritos.", "info");
