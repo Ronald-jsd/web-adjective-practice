@@ -389,9 +389,9 @@ a:hover {
 /* Favoritos más amarillos; resto de acentos usa la marca. */
 .is-favorite,
 .favorite-toggle.is-favorite {
-    color: #eab308 !important;
-    border-color: #facc15 !important;
-    background-color: #fef08a !important;
+    color: #111827 !important;
+    border-color: #eab308 !important;
+    background-color: #facc15 !important;
 }
 
 .tab.active,
@@ -2055,8 +2055,8 @@ html[data-theme="dark"] body .favorite-toggle {
 
 html[data-theme="dark"] body .favorite-toggle.is-favorite,
 html[data-theme="dark"] body .is-favorite {
-    color: #facc15 !important;
+    color: #111827 !important;
     border-color: #eab308 !important;
-    background: rgba(250, 204, 21, 0.16) !important;
+    background: #facc15 !important;
     box-shadow: none !important;
 }

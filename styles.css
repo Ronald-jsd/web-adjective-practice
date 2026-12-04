@@ -798,9 +798,9 @@
 
     .favorite-toggle:hover:not(:disabled),
     .favorite-toggle.is-favorite {
-        background: #fef08a;
-        border-color: #facc15;
-        color: #eab308;
+        background: #facc15;
+        border-color: #eab308;
+        color: #111827;
     }
 
     .favorite-toggle:focus-visible {
