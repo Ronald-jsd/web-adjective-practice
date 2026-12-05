@@ -56,9 +56,24 @@ function exactText(normalizedText, normalizedQuery) {
     return normalizedText.replace(/\s+/g, " ").trim() === normalizedQuery.replace(/\s+/g, " ").trim()
 }
 
+/* Palabras guardadas con variantes separadas por "/", ";" o "|". */
+export function splitSearchVariants(text) {
+    return String(text || "")
+        .split(/\s*\/\s*|\s*[;|]\s*/)
+        .map(part => part.trim())
+        .filter(Boolean)
+}
+
 export function matchesSearchTerms(text, query, mode = "partial") {
     const normalizedQuery = normalizeSearchText(query)
     if (!normalizedQuery.trim()) return true
-    if (mode === "exact") return exactText(normalizeSearchText(text), normalizedQuery)
-    return startsWithPhrase(normalizeSearchText(text), searchTerms(query))
+
+    const variants = splitSearchVariants(normalizeSearchText(text))
+    const candidates = variants.length ? variants : [normalizeSearchText(text)]
+
+    // `startsWithPhrase` siempre ancla al inicio; se prueba cada variante.
+    return candidates.some(value => {
+        if (mode === "exact") return exactText(value, normalizedQuery)
+        return startsWithPhrase(value, searchTerms(query))
+    })
 }

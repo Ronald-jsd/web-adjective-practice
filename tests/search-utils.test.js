@@ -52,6 +52,15 @@ test("exact mode only returns the exact word, with no prefix or extra words", ()
     assert.equal(matchesSearchTerms("happiness", "happy", "partial"), false)
 })
 
+test("matchesSearchTerms searches slash-separated variants", () => {
+    assert.equal(matchesSearchTerms("según /de acuerdo a", "de acuerdo a"), true)
+    assert.equal(matchesSearchTerms("según /de acuerdo a", "de acuerdo a", "exact"), true)
+    assert.equal(matchesSearchTerms("según /de acuerdo a", "segun", "exact"), true)
+    assert.equal(matchesSearchTerms("según; de acuerdo a", "de acuerdo a"), true)
+    assert.equal(matchesSearchTerms("según | de acuerdo a", "de acuerdo a"), true)
+    assert.equal(matchesSearchTerms("según /de acuerdo a", "acuerdo a", "exact"), false)
+})
+
 test("matchesSearchTerms requires the full phrase at the beginning", () => {
     assert.equal(matchesSearchTerms("At first, I was scared", "at first"), true)
     assert.equal(matchesSearchTerms("ÁT FÍRST", "at first"), true)
